@@ -12,13 +12,13 @@ gene_textReport<-function(patientResults, minPatogenicScore, mainPhenotype, targ
   ########################################
   
   ##Gene-phenotype relationships based in Human
-  load(file ="data/gene_fenotipe_basedOn_hpoAndOmim.RData")
+  load(file ="data/common/general/gene_fenotipe_basedOn_hpoAndOmim.RData")
   humanBased_genePhenotype<-gene_fenotipe_table
   rm(gene_fenotipe_table)
   
   ##Human orthologues,Based on Mice genes and Mice Phenotypes
   ##10471 genes
-  load(file ="data/gene_fenotipe_basedOn_mgi_and_MP.RData")
+  load(file ="data/common/general/gene_fenotipe_basedOn_mgi_and_MP.RData")
   miceBased_genePhenotype<-gene_fenotipe_table
   rm(gene_fenotipe_table)
   
@@ -32,21 +32,21 @@ gene_textReport<-function(patientResults, minPatogenicScore, mainPhenotype, targ
   ##from HPO web, including orphanet data
   ##This dframe also contains for each gene-report the HPOs associated
   ##So when working in a specific phenotype use to determine relevant reports (those where main pheno is present)
-  load(file="data/gene_phenotypeInfo_hpoWeb.RData")
+  load(file="data/common/general/gene_phenotypeInfo_hpoWeb.RData")
   
   ### lets load info linking OMIM ids with CUIs (used to build Medgen links)
-  load(file = "data/medgene_Info.RData")
+  load(file = "data/common/general/medgene_Info.RData")
   
   
   ##Load  also hpo terms associated per phenotype
   ##Used to filter reports for those where main phenotype is involved
   ##I've seen this to be an issue with human data (Orphanet for instance and sox9 returning entries related with sexual stuff, not head neck)
-  load(file = "data/hpos_perFenotipe_HUMAN.RData")
+  load(file = "data/common/general/hpos_perFenotipe_HUMAN.RData")
   
   #####################################
   ### based on mice databases
   ### lets load info linking GENE with MGI entry
-  load(file = "data/table_humanGene_mouseGene_MGI_id.RData")
+  load(file = "data/common/general/table_humanGene_mouseGene_MGI_id.RData")
   
   ##Apply Any Filtering of minimum threshold  
   targetMatrix<-patientResults$masterSummaryResultsMatrix

@@ -1,5 +1,0 @@
-chr_Break1	coord_Break1	chr_Break2	coord_Break2	TypeSV	Phenotype	SV_ID	runMode	genePhenoConsideration	includeCellTypeAgnosticPred	refGenome	userTADmap
-chr12	2552579	chr12	2552663	Deletion	cardiovascular	Gnomad_1_benign_intronic_PreviouslyPredictedPathoViaTruncation	Standard	yes	no	hg19	no
-chr6	102207730	chr6	102208341	Deletion	neurodevelopmental	Gnomad_2_benign_intronic_PreviouslyPredictedPathoViaTruncation	Standard	yes	no	hg19	no
-chr15	30084616	chr15	30086837	Deletion	cardiovascular	Gnomad_3_benign_intronic_PreviouslyPredictedPathoViaTruncation	Standard	yes	no	hg19	no
-chr9	9594352	chr9	9598888	Deletion	neurodevelopmental	Gnomad_4_benign_intronic_PreviouslyPredictedPathoViaTruncation	Standard	yes	no	hg19	no

@@ -7,8 +7,10 @@
 ##Required Function to plot number behind heatmap Table Generation
 source(file = "functions/generic_html_table_Generation.R", local = TRUE)
 source(file = "functions/pathogenicScore_tableHtmlGeneration.R", local = TRUE)
+source(file = "functions/lazyReport_helpers.R", local = TRUE)
 
-heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
+heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore,
+                                 lazyReportSource = "single_submission"){
   ##highScore deprecated, whtvr above the minRequiredScore gets top intensity color
   
   targetMatrix<-patientResults$masterSummaryResultsMatrix
@@ -22,15 +24,6 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
   ##MaxScore we are not going to use it after potentially filtering point
   targetMatrix$maxScore<-NULL
   
-  
-  ##Tracking relevant Gene-Phase for report:
-  #We probably need to track also, gene-phase and mechanism
-  relevant_Gene_Phase<-character()
-  
-  ##To control the hide/show reports
-  ##Due to my lack of knowledge
-  ##we are going to create a javascript function per gene report to target specifically its toggle behaviour
-  all_functionsJS<-"<script>"##append them here
   
   ## Starting HTML
   header_html<-c("<!DOCTYPE html><html lang='en'><head><title>Single SV Submission Results Page</title><meta charset='UTF-8'></head>
@@ -62,6 +55,17 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
   col_gof<-"#CAD83A"##app"#b2d235"
   col_top_gof<-"#CAD83A"##app:"#b2d235" 
   
+  lazyReport_onclick<-function(reportUnit){
+    onclick<-paste0("Shiny.setInputValue('lazy_report_click', {",
+                    "reportUnit: '", lazyReport_escapeJS(reportUnit), "', ",
+                    "job_UniCode: '", lazyReport_escapeJS(patientResults$job_UniCode), "', ",
+                    "phenotype: '", lazyReport_escapeJS(patientResults$patientInfo$Phenotype), "', ",
+                    "source: '", lazyReport_escapeJS(lazyReportSource), "', ",
+                    "nonce: Math.random()",
+                    "}, {priority: 'event'});")
+    return(onclick)
+  }
+
   ##############################################################
   ##ADDING LEGEND, to facilitate comprehension of results table
   #Incorporated in html in step where whole_html variable  is created
@@ -306,58 +310,13 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
           ## RELEVANT MATCH is fundamental, used on many things downstream as id
           relevantMatch<-paste(gene,"_",targetMech,"_",nameCol,sep="")
           
-          relevant_Gene_Phase<-c(relevant_Gene_Phase,
-                                 relevantMatch)
-          
-          ##Adapting variables names for JavaScript (and to allow html dinamism)
-          ##JS_relevantMatch has to be the same one that JS_reportUnit used below as id of the report to proper display
-          ##Added phenotype part on 5 sept 2025 to avoid problems with repeated celltypes among phenotypes (e.g. Cell T agnostic)
-          ##Reason why also added downstream: JS_reportUnit<-paste0(reportUnit,"_",patientResults$patientInfo$Phenotype)
-          JS_relevantMatch<-paste0(relevantMatch,"_",patientResults$patientInfo$Phenotype)
-          ##NOW: Removing (-) hypens, if exist. This can afect javascript performance (var names do not accept hypens). Problems found for genes with hypens such as NKX3-2
-          JS_relevantMatch<-gsub("-","", JS_relevantMatch) 
-          JS_relevant_Gene_Phase<-gsub("-","", relevant_Gene_Phase) 
-          
-          
-          ##Creating javascript function to hide/show the gene report specifically
-          
-          functionsJS<-paste(
-            "function myFunction_Tablecell_",
-            JS_relevantMatch,
-            "() {
-            var x = document.getElementById('",
-            JS_relevantMatch,
-            "');
-            if (x.style.display === 'none') {
-            x.style.display = 'block';
-            } else {
-            x.style.display = 'none';
-            }
-        }",
-            sep="",
-            collapse = "") 
-          ##remove linebreaks
-          functionsJS<-gsub("[\r\n]", "", functionsJS)
-          
-          ##Add to allJs functions, and append them after the table
-          all_functionsJS<-paste(all_functionsJS,
-                                 functionsJS,
-                                 sep="",
-                                 collapse = "")
-          
-          ##The gene report will have also a button tho hidde the content
-          ##But the gene cell will also be able to close the report
-          ##myFunction_report_XX
-          
           ##Preparing cell content
           ##It will be the geneMechanism as text, but linking the geneReport
           geneMechanism<-targetMech
-          geneCellContent<-paste("<a href='#",
-                                 JS_relevantMatch, ##gene_phase
-                                 "' ",
-                                 "onclick='myFunction_Tablecell_",
-                                 JS_relevantMatch,
-                                 "()' ",
+          geneCellContent<-paste("<a href='javascript:void(0)' ",
+                                 "onclick=\"",
+                                 lazyReport_onclick(relevantMatch),
+                                 "\" ",
                                  "style='color:#000000;'>",
                                  "<div style='height:100%; width:100%' title='Click for more details'>",##To make pointer sensitive to the whole cell ##To add mouseover text
                                  geneMechanism, ##LOF, GOF
@@ -423,55 +382,14 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
             ## RELEVANT MATCH is fundamental, used on many things downstream as id
             relevantMatch<-paste(gene,"_",targetMech,"_",nameCol,sep="")
             
-            relevant_Gene_Phase<-c(relevant_Gene_Phase,
-                                   relevantMatch)
-            
-            ##Adapting variables names for JavaScript
-            ##Removing (-) hypens, if exist. This can afect javascript performance (var names do not accept hypens). Problems found for genes with hypens such as NKX3-2
-            JS_relevantMatch<-gsub("-","", relevantMatch) 
-            JS_relevant_Gene_Phase<-gsub("-","", relevant_Gene_Phase) 
-            
-            
-            ##Creating javascript function to hide/show the gene report specifically
-            
-            functionsJS<-paste(
-              "function myFunction_Tablecell_",
-              JS_relevantMatch,
-              "() {
-            var x = document.getElementById('",
-              JS_relevantMatch,
-              "');
-            if (x.style.display === 'none') {
-            x.style.display = 'block';
-            } else {
-            x.style.display = 'none';
-            }
-        }",
-              sep="",
-              collapse = "") 
-            ##remove linebreaks
-            functionsJS<-gsub("[\r\n]", "", functionsJS)
-            
-            ##Add to allJs functions, and append them after the table
-            all_functionsJS<-paste(all_functionsJS,
-                                   functionsJS,
-                                   sep="",
-                                   collapse = "")
-            
-            ##The gene report will have also a button tho hidde the content
-            ##But the gene cell will also be able to close the report
-            ##myFunction_report_XX
-            
             #####################################################################
             ##Preparing cell content
             ##It will be the geneMechanism as text, but linking the geneReport
             geneMechanism<-targetMech
-            geneCellContent<-paste("<a href='#",
-                                   JS_relevantMatch, ##gene_phase
-                                   "' ",
-                                   "onclick='myFunction_Tablecell_",
-                                   JS_relevantMatch,
-                                   "()' ",
+            geneCellContent<-paste("<a href='javascript:void(0)' ",
+                                   "onclick=\"",
+                                   lazyReport_onclick(relevantMatch),
+                                   "\" ",
                                    "style='color:#000000;'>",
                                    "<div style='height:100%; width:100%' title='Click for more details'>",##To make pointer sensitive to the whole cell ##To add mouseover text
                                    geneMechanism, ##LOF, GOF
@@ -699,161 +617,16 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
                     "<button type='button' class='collapsible_subsectionMainResults collapsible_subsectionMainResults_",
                     patientResults$patientInfo$Phenotype,
                     "'>",
-                    "<span style='font-size:22px'>Cell Types/Tissues considered per Phenotype</span>",
+                    "<span style='font-size:22px'>Cell Types and Genomic data considered per Phenotype and Reference Genome</span>",
                     "</button>",
                     "<div class='content_subsectionMainResults'>",
                     "If you want to know more about the different cell types/tissues considered for each phenotype, check the 
-                    <a href='Supplementary_Data_1.html' target='_blank'> Cell types/tissues per phenotype File </a>.",
+                    <a href='Supplementary_Data_1.html' target='_blank'> Cell Types and Genomic data considered per Phenotype and Reference Genome </a>.",
                     "</div>",
                     "</div>",
                     "<br>",
                     sep="",
                     collapse="")
-  
-  
-  
-  
-  
-  ##########################################
-  ## Creating gene-phase report section
-  ##########################################
-  reportSection<-"<div class='reportSection'>" ##style='border-style:solid; border-color:#e5e7e9;'
-
-  ##################################################
-  ##Function to help construct report
-  source("functions/body_report_GeneSummary.R")
-  
-  
-  ##for each gene above minScore create section with link to jump from table
-  for(reportUnit in patientResults$genesConditions_ToReport){ ##relevant_Gene_Phase
-    ##remember reportUnit is FUNDAMENTAL are the ids used to build JS functions
-    
-    ##As previously pointed
-    ##Adapting variables names for JavaScript
-    #First, adding the phentoype, as of 5 sept 2025
-    ##Not adding directly to reportUnit otherwise image loading rising errors
-    JS_reportUnit<-paste0(reportUnit,"_",patientResults$patientInfo$Phenotype)
-    ##Now: Removing (-) hypens, if exist. This can afect javascript performance (var names do not accept hypens). Problems found for genes with hypens such as NKX3-2
-    JS_reportUnit<-gsub("-","", JS_reportUnit) 
-    
-    ##div reportEntity, for single gene-phase specific
-    ##Link will direct the user here
-    ##By default the information is hidden
-    startReportEntity<-paste0("<div id='",JS_reportUnit, "' ",
-                              "style='display:none;'>")
-    
-    #Let's control with a button, expanding and collapsing
-    titleReportUnit<-paste("<h1><button type='button' class='collapsibleReportSections' ",
-                           "onclick='",
-                           "myFunction_HideReport_",
-                           JS_reportUnit,
-                           "()'",
-                           "><b>Report ",
-                           reportUnit,
-                           " ",
-                           patientResults$patientInfo$Phenotype,##Adding too the phenotype
-                           "</b>",
-                           "</button></h1>",
-                           sep="")
-    
-    ########################
-    ##Report To append
-    ########################
-    targetGene<-unlist(strsplit(x=reportUnit, split="_", fixed = TRUE))[1]
-    
-    report_body<-body_report_GeneSummary(patientResults = patientResults,
-                                          reportUnit = reportUnit,##combination target Gene + targetMechanism + target Phase
-                                          minRequiredScore = minRequiredScore,
-                                          targetGene = targetGene )  
-    
-    ##############
-    ##Creating JS function and adding it to report body to minimize//hide results when considered
-    ##based on click, "Hide Results", and based on click header of the section
-    functionsJS<-paste(
-      "function myFunction_HideReport_",
-      JS_reportUnit,
-      "() {
-              var x = document.getElementById('",
-      JS_reportUnit,
-      "');
-          x.style.display = 'none';
-          }",
-      sep="",
-      collapse = "") 
-    
-    ##remove linebreaks
-    functionsJS<-gsub("[\r\n]", "", functionsJS)
-    
-    ##Add to allJs functions, and append them after the table
-    all_functionsJS<-paste(all_functionsJS,
-                           functionsJS,
-                           sep="",
-                           collapse = "")
-    
-    ##Incorporate the function in an anchor to the bottom of the report entity
-    ##And also at the beginning
-    anchorSentence<-paste(
-      "<a onclick='",
-      "myFunction_HideReport_",
-      JS_reportUnit,
-      "()' ",
-      "style='cursor:pointer;'> Hide results </a>",
-      sep=""
-    )
-    
-    
-    ##Closing single report entity
-    reportEntity<-paste(startReportEntity,
-                         titleReportUnit,
-                         report_body,
-                         anchorSentence,
-                         "</div>",##This div is for closing the report gene-phase-pathomech specific report
-                         sep="",
-                         collapse="")
-    
-    ##########################################################
-    ##Appending report entity to whole ongoing report section
-    reportSection<-paste(reportSection,
-                         reportEntity,
-                         sep="",
-                         collapse="")
-    
-  }
-  
-  ################################
-  ##Closing whole report section
-  ################################
-  
-  reportSection<-paste(reportSection,
-                       "</div>",
-                       sep="",
-                       collapse="")
-
-  ######################################################
-  ##Closing script section and adding them to the html
-  ######################################################
-  
-  all_functionsJS<-paste(all_functionsJS,
-                         "</script>",
-                         sep="",
-                         collapse = "")
-  
-  whole_html<-paste(whole_html,
-                    all_functionsJS,
-                    sep = "",
-                    collapse = "")  
-  
-    
-  ##################################################
-  ##ASSEMBLING whole html including report section
-  ##################################################
-  
-  whole_html<-paste(whole_html,
-                    reportSection,
-                    ##'<a href="#top">Jump to top of page</a><br>',
-                    sep = "",
-                    collapse = "")
-  
   ##
   ##Wrap up html
   whole_html<-paste(
@@ -866,11 +639,6 @@ heatmap_summaryResults<-function(patientResults, minRequiredScore, highScore){
 
   return(whole_html)
 }
-
-
-
-
-
 
 
 

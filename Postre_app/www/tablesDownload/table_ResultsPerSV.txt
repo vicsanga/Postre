@@ -1,5 +1,0 @@
-SV ID	Phenotype	Pathogenic Score	Pathogenic	Causative genes	Candidate genes (Pathogenic Score)
-Gnomad_1_benign_intronic_PreviouslyPredictedPathoViaTruncation	cardiovascular	0.75	No		CACNA1C(0.75),TULP3(0.62),FOXM1(0.49),FKBP4(0.49),WNT5B(0.45),FBXL14(0.4),CACNA2D4(0.38),TSPAN9(0.37),ADIPOR2(0.37),RHNO1(0.36),TEAD4(0.26),LRTM2(0.24),DCP1B(0.19),ITFG2(0.08),NRIP2(0.03),TEX52(0)
-Gnomad_3_benign_intronic_PreviouslyPredictedPathoViaTruncation	cardiovascular	0.63	No		TJP1(0.63),FAM189A1(0)
-Gnomad_2_benign_intronic_PreviouslyPredictedPathoViaTruncation	neurodevelopmental	0.74	No		GRIK2(0.74),ASCC3(0.28)
-Gnomad_4_benign_intronic_PreviouslyPredictedPathoViaTruncation	neurodevelopmental	0.63	No		PTPRD(0.63),DMAC1(0)

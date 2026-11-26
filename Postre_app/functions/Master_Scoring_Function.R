@@ -2,7 +2,13 @@
 ## Root Function designed  to compute patient prediction, based only on patient information
 ############################################################################################
 
-master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, MultiDataList){
+master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, PredictionData){
+  ##Evita combinar las coordenadas del paciente con datos genómicos de otro build. (aunque esto no deberia de ocurrir, pero por si pudiera ocurrir un error de programacion)
+  if (!identical(PredictionData$refGenome, patientInfo$refGenome)) {
+    stop("Prediction context build (", PredictionData$refGenome,
+         ") does not match patient build (", patientInfo$refGenome, ").",
+         call. = FALSE)
+  }
   
   ###For the Studied Phenotype. For each of the Developmental Stages or Phases. 
   ##We need to load TAD its corresponding TAD maps and run predictions
@@ -13,7 +19,9 @@ master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, MultiDat
   ########################################################################################
   # source("functions/GenomicData_Loader.R")
   
-  genomic_data<-genomic_data_loader(patientPheno = patientInfo$Phenotype, includeCellTypeAgnostic = patientInfo$includeCellTypeAgnosticPred)
+  genomic_data<-genomic_data_loader(patientPheno = patientInfo$Phenotype,
+                                    includeCellTypeAgnostic = patientInfo$includeCellTypeAgnosticPred,
+                                    refGenome = patientInfo$refGenome)
 
   Master_GeneExpression<-genomic_data$Master_GeneExpression #The one I need to activate when everything fine
   MasterEnh_map<-genomic_data$MasterEnh_map
@@ -88,7 +96,7 @@ master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, MultiDat
                                                            phasesVector=phasesVector,##Not removed in case captured somewhere for some output
                                                            formatedPhenotype = formatedPhenotype,
                                                            runMode = runMode,
-                                                           MultiDataList = MultiDataList)
+                                                           PredictionData = PredictionData)
     resultsPerTADmap[[nameMap]]<-patientAnalysis
     
     ####################################
@@ -117,7 +125,7 @@ master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, MultiDat
   # source("functions/summary_positionalInfoGenes.R")
   allAffectedGenes_positionalInfo<-summary_positionalInfoGenes(resultsPerPhase = resultsPerPhase,
                                                                onlyProteinCoding = TRUE,
-                                                               gtf_annotation = MultiDataList$gtf_annotation)
+                                                               gtf_annotation = PredictionData$gtf_annotation)
   
   patientResults<-list("patientInfo" = patientInfo,
                        "resultsPerPhase_secondaryInfo" = resultsPerPhase_secondaryInfo,##Aqui poner el results per secondary TADmap
@@ -162,6 +170,13 @@ master_scoring_function<-function(patientInfo,runMode, user_tadMapInfo, MultiDat
                       "_",
                       patientResults$resultsPerPhase_secondaryInfo[[1]][[1]]$formatedPhenotype,
                       collapse = "")
+
+  ##Adding a short random suffix to avoid collisions between concurrent users
+  random_suffix<-paste(sample(c(letters, LETTERS, 0:9), size = 8, replace = TRUE),
+                       collapse = "")
+  job_UniCode<-paste0(job_UniCode,
+                      "_",
+                      random_suffix)
 
   ##Remove ","
   # job_UniCode<-gsub(pattern = ",",replacement = "", x=job_UniCode)

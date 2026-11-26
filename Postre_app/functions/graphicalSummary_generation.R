@@ -19,24 +19,11 @@ source("functions/makingGraphs/aux_fun_Plots_Rearranged_TADs.R", local = TRUE) #
 
 ##By default, only computing report for genes whose score > threshold, if not it takes too much time and to many plots
 
-graphicalSummary_generation<-function(patientResults, minPathogenicScore){
+graphicalSummary_generation<-function(patientResults, minPathogenicScore, reportUnit_filter = NULL){
   ##min pathogenic scores filters out genes non relevant (below threshold) so their graphical summary it is not generated
   
   ##To track genes & conditions for which report will be generated
   patientResults$genesConditions_ToReport<-character()
-  
-  # ################
-  # # WATCHOUT
-  # #For now, each time this function is called it is removed the current content of graphSummary folder
-  # #But for future take into account if this is problematic, when multiple users simultaneously connected
-  # #For now is not rising problems on shiny server
-  # 
-  # ##check if any image present in the folder, if there are, delete them
-  # files_paths<-list.files(path = 'www/graphicalSummaries/')
-  # if(length(files_paths) !=0){
-  #   ##Hence there is at least an image to delete
-  #   system('rm www/graphicalSummaries/*')  
-  # }
   
   allGenes<-patientResults$allAffectedGenes_positionalInfo$geneSymbol
   allPhases<-names(patientResults$resultsPerPhase)
@@ -77,6 +64,19 @@ graphicalSummary_generation<-function(patientResults, minPathogenicScore){
         for(targetMech in c("LOF","GOF")){
           ##Screen independently LOF and GOF results
           
+          geneConditionId<-paste(gene,
+                                 "_",
+                                 targetMech,
+                                 "_",
+                                 phase,
+                                 sep="")
+
+          if(is.null(reportUnit_filter) == FALSE){
+            if(!(geneConditionId %in% reportUnit_filter)){
+              next
+            }
+          }
+
           targetGeneMech<-paste(gene,"--",targetMech, sep = "")
           
           ##Phase results are provided for both LOF and GOF, so narrowing gene-Mechanism
@@ -118,13 +118,6 @@ graphicalSummary_generation<-function(patientResults, minPathogenicScore){
             ##We also want to track directly affected genes, eventhough not significant score, proably a user will want to check them
             
             ##Track this gene, as a report will be generated for it
-            geneConditionId<-paste(gene,
-                                   "_",
-                                   targetMech,
-                                   "_",
-                                   phase,
-                                   sep="")
-            
             patientResults$genesConditions_ToReport<-c(patientResults$genesConditions_ToReport, 
                                                        geneConditionId)
             

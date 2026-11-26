@@ -868,8 +868,8 @@ height:600px;
   "i1 i1" /*If allowing selection refGenome, i5 goes next to i1 instead of at the bottom (31/08/2021)*/
   "i3 i4"
   "i2 i2"
-  "i6 i6"
   "i5 i5"
+  "i6 i6"
   "subm subm";
 }
 
@@ -923,8 +923,8 @@ color:#1D3354;
     grid-gap: 5px;
     grid-template-areas:
       "uploadBox"
-      "multipleSVRunMode"
       "infoRefGenome"
+      "multipleSVRunMode"
       "submMultiple";
   }
 
@@ -1150,7 +1150,7 @@ image-rendering: -webkit-optimize-contrast !important;
   background: none!important;
   border: none;
   padding: 0!important;
-  margin-top: 40px !important;
+  margin-top: 10px !important;
   font-family: arial, sans-serif;
 
   color: #069;
@@ -1175,26 +1175,12 @@ image-rendering: -webkit-optimize-contrast !important;
   margin-bottom: 0px;
 }
 
-.tadSubmissionManagement{
-  
-  display: grid;
-  grid-template-columns: 1fr 0.5fr;
-  grid-template-rows: 1fr;
-  grid-gap: 5px;
-  grid-template-areas:
-  "i1_TADmanagement i2TADmanagement";
-}
-
-.TADSubmission{
-  grid-area: i1_TADmanagement;
+.TADSubmission .shiny-input-container{
+  width: 100%;
 }
 
 .resetSubmTAD{
-  margin-top: 25%;
-  margin-bottom: 25%;
-  padding-top: 25%;
-  padding-bottom: 25%;
-  grid-area: i2TADmanagement;
+  display: block;
 }
 
 /*Removing margins of the nested tables*/

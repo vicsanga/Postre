@@ -10,21 +10,21 @@ patientPrediction_basedOnSingleTADmap<-function(patientInfo,##patient breakpoint
                                                 phase,
                                                 phasesVector,
                                                 formatedPhenotype,
-                                                runMode, 
-                                                MultiDataList = MultiDataList){
-  
-  ##Convert MultiDataList into independent variables
-  cellInfo_hi<-MultiDataList$cellInfo_hi
-  cellInfo_triploSens<-MultiDataList$cellInfo_triploSens
-  clinGen_hiInfo<-MultiDataList$clinGen_hiInfo
-  gtf_annotation<-MultiDataList$gtf_annotation
-  huangScores<-MultiDataList$huangScores
-  humanBased_genePhenotype<-MultiDataList$humanBased_genePhenotype
-  miceBased_genePhenotype<-MultiDataList$miceBased_genePhenotype
-  nature_lof_scores<-MultiDataList$nature_lof_scores
-  rts_allGenes<-MultiDataList$rts_allGenes
-  tau_exp_scores<-MultiDataList$tau_exp_scores
-  centromerePos<-MultiDataList$centromerePos
+                                                runMode,
+                                                PredictionData){
+
+  ##Convert the single-build prediction context into independent variables.
+  cellInfo_hi<-PredictionData$cellInfo_hi
+  cellInfo_triploSens<-PredictionData$cellInfo_triploSens
+  clinGen_hiInfo<-PredictionData$clinGen_hiInfo
+  gtf_annotation<-PredictionData$gtf_annotation
+  huangScores<-PredictionData$huangScores
+  humanBased_genePhenotype<-PredictionData$humanBased_genePhenotype
+  miceBased_genePhenotype<-PredictionData$miceBased_genePhenotype
+  nature_lof_scores<-PredictionData$nature_lof_scores
+  rts_allGenes<-PredictionData$rts_allGenes
+  tau_exp_scores<-PredictionData$tau_exp_scores
+  centromerePos<-PredictionData$centromerePos
 
   #################################################################################
   ##Loading required functions, loaded in previous level, to not reload per phase
@@ -32,9 +32,6 @@ patientPrediction_basedOnSingleTADmap<-function(patientInfo,##patient breakpoint
   # source("scripts_To_Load_Data/cargarFunciones.R",local = TRUE)
   # source("functions/RankingGenes_Deciphering_etiology.R", local = TRUE)
 
-  ##Function required to load gene expression and enh data
-  # source("functions/GeneExpression_AndEnhancerData_Loader.R")
-  
   #####################################
   ##Loading required data
   #####################################
@@ -45,8 +42,7 @@ patientPrediction_basedOnSingleTADmap<-function(patientInfo,##patient breakpoint
   #####################################
   
   #################
-  ##Checking input
-  ##And converting coordinates to hg19 if coordinates in hg38
+  ##Checking patient input data
   patientInfo<-checkPatientFeatures(patientInfo = patientInfo) ##If sth wrong an error will be rised and will stop the program execution
   
   ##################

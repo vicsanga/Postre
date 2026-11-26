@@ -6,8 +6,36 @@
 
 
 ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
+  refGenome <- patientResults$patientInfo$refGenome
+  buildConfig <- genome_builds[[refGenome]]
+  tadMapInfo <- ""
+  if (patientResults$patientInfo$userTADmap != "yes") {
+    tadMapInfo <- paste0(
+      "<p>This prediction used the default TAD map considered by POSTRE. If you want to know more about it see: ",
+      "<a href='Supplementary_Data_1.html' target='_blank'>Cell Types and Genomic data considered per Phenotype and Reference Genome</a>. ",
+      "Users interested in using a different TAD map as reference can upload it through the Advanced Parameters [+] section.</p>"
+    )
+  }
+
   ##Table holding genome browser links
   genomeBrowser_links<-patientResults$genomeBrowser_links
+  targetLinkRow <- which(
+    genomeBrowser_links$Stage == devStage &
+      genomeBrowser_links$SessionId == browserSessionId &
+      nzchar(genomeBrowser_links$SessionLinkBaseName)
+  )
+  if (length(targetLinkRow) == 0L) {
+    return(paste0(
+      "<p style='font-size:22px'><b>UCSC visualization</b></p>",
+      "<p>UCSC visualization with the relevant genomic tracks for ",
+      refGenome,
+      " is currently under construction and will appear here when available. ",
+      "If you would like early access, please contact the POSTRE developers.</p>",
+      tadMapInfo
+    ))
+  }
+  ucscDb <- buildConfig$ucsc_db
+  linkBaseName <- genomeBrowser_links$SessionLinkBaseName[targetLinkRow[1]]#El [1] garantiza que se utilice un solo enlace si accidentalmente hubiera filas duplicadas
   
   ##Zoom Out Distance From Domain
   ###How many surrounding bp we want to see in bp
@@ -46,9 +74,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
   ##Adding warning of userTADmap selected 
 
   if(patientResults$patientInfo$userTADmap == "yes"){
-    shiny_html_ucsc<-paste0(shiny_html_ucsc,
-                            "<p><b style='color:#cc3300;'>WARNING: </b>Since you have uploaded your own TAD map for the analysis, to see the coordinates of the actually considered TADs (black horizontal bars below Hi-C data) in the linked UCSC sessions, add them on your own once you open the links through: My Data > Add Custom Tracks, and display the track in Full mode.</p>",
-                            collapse="")
+    tadMapInfo <- "<p><b style='color:#cc3300;'>WARNING: </b>Since you uploaded a custom TAD map for this analysis, the linked UCSC sessions will not display it automatically. To visualize your TAD coordinates, please load your file manually after opening the link via My Data > Add Custom Tracks, and set the track display mode to Full.</p>"
   }
   ucsc_domain_tracks<-list()
   
@@ -70,10 +96,8 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
       ##beginningLink
       ##Here take the UCSC base name link, dependent on phenotype and Phase
       ## eg "https://genome.ucsc.edu/s/sgvic/SV_RadaLab"
-      linkBaseName<-genomeBrowser_links$SessionLinkBaseName[genomeBrowser_links$SessionId==browserSessionId]
-      
       linkString<-paste(linkBaseName,
-                        "?db=hg19&position=",
+                        paste0("?db=", ucscDb, "&position="),
                         sep="")   ##This is the require beggining, we are directing to 
       
       ##To display, extend TAD coordinates +- 10Kb
@@ -125,7 +149,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
         breakp_HighlightStart<-breakpoint_start - breakpointHighlight_extension
         breakp_HighlightEnd<-breakpoint_end + breakpointHighlight_extension
         
-        breakP_region<-paste("hg19.",
+        breakP_region<-paste(paste0(ucscDb, "."),
                              chr_browser,"%3A",
                              breakp_HighlightStart,"-",
                              breakp_HighlightEnd,
@@ -162,7 +186,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
             breakp_HighlightStart<-breakpoint_start - breakpointHighlight_extension
             breakp_HighlightEnd<-breakpoint_end + breakpointHighlight_extension
             
-            breakP_region<-paste("hg19.",
+            breakP_region<-paste(paste0(ucscDb, "."),
                                  chr_browser,"%3A",
                                  breakp_HighlightStart,"-",
                                  breakp_HighlightEnd,
@@ -222,7 +246,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
           
           
           ##Add ucsc info to highlight
-          enh_region<-paste("hg19.",
+          enh_region<-paste(paste0(ucscDb, "."),
                             chr_browser,"%3A",
                             enh_start,"-",
                             enh_end,
@@ -265,7 +289,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
         ##To track and customize UCSC link when showing multiple links, to highlight the one of the targetGene
         coveringCurrentlyTargetGene<-TRUE
         ##Add ucsc info to highlight
-        gene_region<-paste("hg19.",
+        gene_region<-paste(paste0(ucscDb, "."),
                            chr_browser,"%3A",
                            gene_start,"-",
                            gene_end,
@@ -326,7 +350,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
           breakp_HighlightStart<-breakpoint_start - breakpointHighlight_extension
           breakp_HighlightEnd<-breakpoint_end + breakpointHighlight_extension
           
-          breakP_region<-paste("hg19.",
+          breakP_region<-paste(paste0(ucscDb, "."),
                                chr_browser,"%3A",
                                breakp_HighlightStart,"-",
                                breakp_HighlightEnd,
@@ -363,7 +387,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
               breakp_HighlightStart<-breakpoint_start - breakpointHighlight_extension
               breakp_HighlightEnd<-breakpoint_end + breakpointHighlight_extension
               
-              breakP_region<-paste("hg19.",
+              breakP_region<-paste(paste0(ucscDb, "."),
                                    chr_browser,"%3A",
                                    breakp_HighlightStart,"-",
                                    breakp_HighlightEnd,
@@ -437,10 +461,8 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
     ##beginningLink
     ##Here take the UCSC base name link, dependent on phenotype and Phase
     ## eg "https://genome.ucsc.edu/s/sgvic/SV_RadaLab"
-    linkBaseName<-genomeBrowser_links$SessionLinkBaseName[genomeBrowser_links$SessionId==browserSessionId]
-    
     linkString<-paste(linkBaseName,
-                      "?db=hg19&position=",
+                      paste0("?db=", ucscDb, "&position="),
                       sep="")   ##This is the require beggining, we are directing to 
     
     ##To display, extend TAD coordinates +- 10Kb
@@ -540,7 +562,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
     breakp_HighlightStart<-breakpoint_start #- breakpointHighlight_extension
     breakp_HighlightEnd<-breakpoint_end #+ breakpointHighlight_extension
     
-    breakP_region<-paste("hg19.",
+    breakP_region<-paste(paste0(ucscDb, "."),
                          chr_browser,"%3A",
                          breakp_HighlightStart,"-",
                          breakp_HighlightEnd,
@@ -593,7 +615,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
         
         
         ##Add ucsc info to highlight
-        enh_region<-paste("hg19.",
+        enh_region<-paste(paste0(ucscDb, "."),
                           chr_browser,"%3A",
                           enh_start,"-",
                           enh_end,
@@ -633,7 +655,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
       ##highlight the gene body, as it is included in the currently created link area
       
       ##Add ucsc info to highlight
-      gene_region<-paste("hg19.",
+      gene_region<-paste(paste0(ucscDb, "."),
                          chr_browser,"%3A",
                          gene_start,"-",
                          gene_end,
@@ -684,7 +706,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
       breakp_HighlightStart<-breakpoint_start #- breakpointHighlight_extension
       breakp_HighlightEnd<-breakpoint_end #+ breakpointHighlight_extension
       
-      breakP_region<-paste("hg19.",
+      breakP_region<-paste(paste0(ucscDb, "."),
                            chr_browser,"%3A",
                            breakp_HighlightStart,"-",
                            breakp_HighlightEnd,
@@ -809,6 +831,7 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
   #adding colorCode info to html
   shiny_html_ucsc<-paste(shiny_html_ucsc,
                          macroInfo_colorCode,
+                         tadMapInfo,
                          sep="")
   
   
@@ -821,9 +844,6 @@ ucsc_view<-function(patientResults, browserSessionId, targetGene, devStage){
   
   return(shiny_html_ucsc)
 }
-
-
-
 
 
 

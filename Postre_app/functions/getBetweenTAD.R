@@ -1,18 +1,13 @@
 #################################
 ## Getting between TAD regions
 #################################
-getBetweenTADmap<-function(TADmap){
+getBetweenTADmap<-function(TADmap, chromosomeSizes = NULL, refGenome = "hg19"){
   
-  ##Chr sizes, 
-  ##So far only hg19 data since hg38 liftovered to hg19 so only load this
-  ##Used to determine space between last TAD and chr end
-  
-  chrSizes<-read.delim(file = "data/hg19.chrom.sizes",
-                       header = FALSE,
-                       stringsAsFactors = FALSE,
-                       sep="\t")
-  
-  colnames(chrSizes)<-c("chr","size")
+  ##Entry points provide the chromosome sizes for the selected build.
+  if (is.null(chromosomeSizes)) {
+    chromosomeSizes <- load_genome_data(refGenome)$chromosomeSizes
+  }
+  chrSizes <- chromosomeSizes
   
   ##scaffold, used on each iteration to add new data before rbind with boundary map
   BtwnTADsScafold<-as.data.frame(matrix(data = NA, nrow = 1, ncol = 3))

@@ -1,56 +1,929 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1 plus MathML 2.0//EN" "http://www.w3.org/Math/DTD/mathml2/xhtml-math11-f.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><!--This file was converted to xhtml by LibreOffice - see https://cgit.freedesktop.org/libreoffice/core/tree/filter/source/xslt for the code.--><head profile="http://dublincore.org/documents/dcmi-terms/"><meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8"/><title xml:lang="en-US">Cell Types/Tissues per Phenotype</title><meta name="DCTERMS.title" content="Cell Types/Tissues per Phenotype" xml:lang="en-US"/><meta name="DCTERMS.language" content="en-US" scheme="DCTERMS.RFC4646"/><meta name="DCTERMS.source" content="http://xml.openoffice.org/odf2xhtml"/><meta name="DCTERMS.issued" content="2022-02-08T12:12:35.568861652" scheme="DCTERMS.W3CDTF"/><meta name="DCTERMS.modified" content="2024-09-10T18:28:18.090026216" scheme="DCTERMS.W3CDTF"/><meta name="xsl:vendor" content="libxslt"/><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" hreflang="en"/><link rel="schema.DCTERMS" href="http://purl.org/dc/terms/" hreflang="en"/><link rel="schema.DCTYPE" href="http://purl.org/dc/dcmitype/" hreflang="en"/><link rel="schema.DCAM" href="http://purl.org/dc/dcam/" hreflang="en"/><style>
-    table { border-collapse:collapse; border-spacing:0; empty-cells:show }
-    td, th { vertical-align:top; font-size:10pt;}
-    h1, h2, h3, h4, h5, h6 { clear:both;}
-    p { white-space: nowrap; }
-    ol, ul { margin:0; padding:0;}
-    li { list-style: none; margin:0; padding:0;}
-    span.footnodeNumber { padding-right:1em; }
-    span.annotation_style_by_filter { font-size:95%; font-family:Arial; background-color:#fff000;  margin:0; border:0; padding:0;  }
-    span.heading_numbering { margin-right: 0.8rem; }* { margin:0;}
-    .ta1 { writing-mode:horizontal-tb; direction:ltr; }
-    .Default { font-size:10pt; font-family:'Liberation Sans'; }
-    .ce33 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#467599; text-align:center ! important; margin-left:0cm; color:#ffffff; font-weight:bold; }
-    .ce34 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; vertical-align:middle; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce35 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce36 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#ffffff; vertical-align:middle; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce37 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#ffffff; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce38 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; vertical-align:middle; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce39 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; text-align:center ! important; margin-left:0cm; font-weight:bold; }
-    .ce40 { font-size:10pt; font-family:'Liberation Sans'; }
-    .ce41 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; text-align:center ! important; margin-left:0cm; }
-    .ce42 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#ffffff; text-align:center ! important; margin-left:0cm; }
-    .ce43 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#e9fff9; text-align:center ! important; margin-left:0cm; }
-    .ce44 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#ffffff; text-align:center ! important; margin-left:0cm; }
-    .ce45 { font-size:10pt; font-family:'Liberation Sans'; background-color:transparent; }
-    .ce46 { font-size:10pt; font-family:Karumbi; }
-    .ce47 { font-size:10pt; font-family:'Liberation Sans'; border-top-width:NaNcm; border-top-style:solid; border-top-color:#000000; border-left-width:NaNcm; border-left-style:solid; border-left-color:#000000; border-bottom-width:NaNcm; border-bottom-style:solid; border-bottom-color:#000000; border-right-width:NaNcm; border-right-style:solid; border-right-color:#000000; background-color:#ffffff; text-align:center ! important; margin-left:0cm; }
-    .ce48 { font-size:10pt; font-family:'Liberation Sans'; background-color:transparent; }
-    .ce49 { font-size:10pt; font-family:'Liberation Sans'; background-color:#afeeee; }
-    .co1 { width:3.933cm; }
-    .co2 { width:5.644cm; }
-    .co3 { width:19.336cm; }
-    .co4 { width:11.042cm; }
-    .co5 { width:13.914cm; }
-    .co6 { width:11.067cm; }
-    .co7 { width:19.928cm; }
-    .co8 { width:24.857cm; }
-    .co9 { width:2.258cm; }
-    .ro1 { height:0.452cm; }
-    .ro2 { height:0.841cm; }
-    .ro3 { height:1.221cm; }
-    .ro4 { height:1.632cm; }
-    .ro5 { height:1.236cm; }
-    .T15 { font-family:'Liberation Sans'; font-size:10pt; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    .T16 { font-size:10pt; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    .T17 { font-family:'Liberation Sans'; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    .T18 { font-family:'Liberation Sans'; text-shadow:none; font-style:normal; text-decoration:none ! important; font-weight:normal; font-size:10pt; }
-    .T19 { font-family:'Liberation Sans'; text-shadow:none; font-style:normal; text-decoration:none ! important; font-weight:normal; }
-    .T20 { font-family:'Liberation Sans'; }
-    .T21 { font-family:'Liberation Sans'; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    .T22 { font-family:'Liberation Sans'; font-size:10pt; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    .T23 { font-family:'Liberation Sans'; font-size:10pt; font-weight:normal; text-decoration:none ! important; font-style:normal; text-shadow:none; }
-    /* ODF styles with no properties representable as CSS:
-     { } */
-</style></head><body dir="ltr"><table border="0" cellspacing="0" cellpadding="0" class="ta1"><colgroup><col width="172"/><col width="247"/><col width="845"/><col width="483"/><col width="608"/><col width="484"/><col width="871"/><col width="871"/><col width="1086"/><col width="99"/><col width="99"/></colgroup><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce33"><p>Phenotype</p></td><td style="text-align:left;width:5.644cm; " class="ce33"><p>  Cell Types/Tissues  </p></td><td style="text-align:left;width:19.336cm; " class="ce33"><p> Cell Types/Tissues additional information </p></td><td style="text-align:left;width:11.042cm; " class="ce33"><p>Chip-Seq Source for enhancer annotation</p></td><td style="text-align:left;width:13.914cm; " class="ce33"><p>Enhancer annotation (based on Chip-Seq), Main Procedure</p></td><td style="text-align:left;width:11.067cm; " class="ce33"><p>RNA-Seq Source</p></td><td style="text-align:left;width:19.928cm; " class="ce33"><p>Gene Expression quantification main procedure</p></td><td style="text-align:left;width:19.928cm; " class="ce33"><p>HiC – TAD maps Source </p></td><td style="text-align:left;width:24.857cm; " class="ce33"><p>TAD maps main procedure</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td rowspan="4" style="text-align:left;width:3.933cm; " class="ce34"><p>Cardiovascular</p></td><td style="text-align:left;width:5.644cm; " class="ce41"><p>Day 5 </p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Day 5 cardiac mesodermal cells, from 80 days ESC differentiation towards ventricular cardiomyocytes</p><p>For + info: <a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a> </p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p>FPKMs directly obtained from source</p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T17"> </span><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p>TAD map generated upon processing Day 5 cardiomyocyte differentiation HiC data.</p><p> TADs were called with the usage of the tool  DomainCaller by considering the 50kb contact matrices in the .hic files</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td style="text-align:left;width:5.644cm; " class="ce41"><p>Day 7</p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Day 7 cardiac progenitors, from 80 days ESC differentiation towards ventricular cardiomyocytes</p><p><span class="T15">For + info: </span><span class="T15"><a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></span><span class="T15"> </span></p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p><span class="T15">H3K27ac peak with distance &gt; 10Kb to protein coding TSS</span></p><p><span class="T15">(Peaks were called after reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p>FPKMs directly obtained from source</p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T17"> </span><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p>TAD map generated upon processing Day 7 cardiomyocyte differentiation HiC data.</p><p> TADs were called with the usage of the tool  DomainCaller by considering the 50kb contact matrices in the .hic files</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td style="text-align:left;width:5.644cm; " class="ce41"><p>Day 15</p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Day 15 primitive cardiomyocytes, from 80 days ESC differentiation towards ventricular cardiomyocytes</p><p><span class="T15">For + info: </span><span class="T15"><a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></span><span class="T15"> </span></p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p><span class="T15">H3K27ac peak with distance &gt; 10Kb to protein coding TSS</span></p><p><span class="T15">(Peaks were called after reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p>FPKMs directly obtained from source</p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T17"> </span><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p>TAD map generated upon processing Day 15 cardiomyocyte differentiation HiC data.</p><p>TADs were called with the usage of the tool  DomainCaller by considering the 50kb contact matrices in the .hic files</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td style="text-align:left;width:5.644cm; " class="ce41"><p>Day 80</p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Day 80 ventricular cardiomiocytes, from 80 days ESC differentiation towards ventricular cardiomyocytes</p><p><span class="T15">For + info: </span><span class="T15"><a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></span><span class="T15"> </span></p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p>FPKMs directly obtained from source</p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T17"> </span><span class="T17"><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p>TAD map generated upon processing Day 80 cardiomyocyte differentiation HiC data.</p><p>TADs were called with the usage of the tool  DomainCaller by considering the 50kb contact matrices in the .hic files</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro3"><td rowspan="3" style="text-align:left;width:3.933cm; " class="ce36"><p>Head-Neck</p></td><td style="text-align:left;width:5.644cm; " class="ce42"><p>Neural Crest Early</p></td><td style="text-align:left;width:19.336cm; " class="ce42"><p>Neural Crest Data  of hNCC differentiation</p><p>This NC data corresponds with an early and heterogeneous stage of NC differentiation</p><p><span class="T15">For +info: </span><span class="T15"><a href="https://pubmed.ncbi.nlm.nih.gov/22981823/">https://pubmed.ncbi.nlm.nih.gov/22981823/</a></span></p></td><td style="text-align:left;width:11.042cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876</a></p></td><td style="text-align:left;width:13.914cm; " class="ce42"><p>p300 peak, intersecting H3K27ac peak, with distance &gt; 10Kb to protein coding TSS</p><p><span class="T15">(Peaks were called upon reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876</a></p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p>FPKMs obtained upon reads mapping with Tophat2 and gene expression quantification with Cufflinks</p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><span class="T17">3D genome browser: </span><span class="T17"><a href="http://3dgenome.fsm.northwestern.edu/">http://3dgenome.fsm.northwestern.edu/</a></span></p><p><span class="T17">TAD maps: </span><span class="T17"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce42"><p><span class="T15">ESC TAD map directly obtained from: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro3"><td style="text-align:left;width:5.644cm; " class="ce42"><p>Neural Crest Late</p></td><td style="text-align:left;width:19.336cm; " class="ce44"><p><span class="T16">Neural Crest Data  of hNCC differentiation </span></p><p><span class="T16">P4 differentiation stage, it corresponds with a later and more homogeneous stage of NC differentation in comparison with Neural Crest Early</span></p><p><span class="T16">For +info: </span><span class="T16"><a href="https://pubmed.ncbi.nlm.nih.gov/26365491/">https://pubmed.ncbi.nlm.nih.gov/26365491/</a></span></p></td><td style="text-align:left;width:11.042cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751</a></p></td><td style="text-align:left;width:13.914cm; " class="ce42"><p><span class="T15">p300 peak, intersecting H3K27ac peak, with distance &gt; 10Kb to protein coding TSS</span></p><p><span class="T15">(Peaks were called upon reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751</a></p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p>FPKMs obtained upon reads mapping with Tophat2 and  gene expression quantification with Cufflinks</p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><span class="T15">3D genome browser: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/">http://3dgenome.fsm.northwestern.edu/</a></span></p><p><span class="T15">TAD maps: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce42"><p><span class="T15">ESC TAD map directly obtained from: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td style="text-align:left;width:5.644cm; " class="ce42"><p>PalateCS20 </p></td><td style="text-align:left;width:19.336cm; " class="ce42"><p>Embryonic Palate Carnagie Stage 20</p><p><span class="T15">For +info: </span><span class="T15"><a href="https://pubmed.ncbi.nlm.nih.gov/29719267/">https://pubmed.ncbi.nlm.nih.gov/29719267/</a></span></p></td><td style="text-align:left;width:11.042cm; " class="ce42"><p><a href="https://pubmed.ncbi.nlm.nih.gov/29719267/">https://pubmed.ncbi.nlm.nih.gov/29719267/</a></p></td><td style="text-align:left;width:13.914cm; " class="ce42"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p>(Peaks were called with Macs2 using the provided alignment files (tagAlign))</p></td><td style="text-align:left;width:11.067cm; " class="ce42"><p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p>To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Palate1 sample were converted into bam files with bedToBam tool.</p><p> Next FPKMs were computed with Cufflinks.</p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><span class="T15">3D genome browser: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/">http://3dgenome.fsm.northwestern.edu/</a></span></p><p><span class="T15">TAD maps: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce42"><p><span class="T15">ESC TAD map directly obtained from: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td rowspan="2" style="text-align:left;width:3.933cm; " class="ce34"><p>Limbs</p></td><td style="text-align:left;width:5.644cm; " class="ce41"><p>EmbryonicLimb1</p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Embryonic Lower Limb data of entire limb buds, Carnegie Stages 14-19</p><p><span class="T15">For +info: </span><span class="T15"><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></span><span class="T15"> </span></p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p><span class="T15">(Peaks were called after reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T15">To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Lower Limb samples were converted into bam files with bedToBam tool.</span></p><p><span class="T15"> Next FPKMs were computed with Cufflinks.</span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T15">3D genome browser: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/">http://3dgenome.fsm.northwestern.edu/</a></span></p><p><span class="T15">TAD maps: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p><span class="T15">ESC TAD map directly obtained from: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro2"><td style="text-align:left;width:5.644cm; " class="ce41"><p>EmbryonicLimb2</p></td><td style="text-align:left;width:19.336cm; " class="ce41"><p>Embryonic Upper Limb data <span class="T15">of entire limb buds, Carnegie Stages 14-19</span></p><p><span class="T15">For +info: </span><span class="T15"><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></span><span class="T15"> </span></p></td><td style="text-align:left;width:11.042cm; " class="ce41"><p><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p></td><td style="text-align:left;width:13.914cm; " class="ce41"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p><span class="T15">(Peaks were called after reads mapping with Bowtie2 with Macs2)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce41"><p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T15">To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Upper Limb samples were converted into bam files with bedToBam tool.</span></p><p><span class="T15"> Next FPKMs were computed with Cufflinks.</span></p></td><td style="text-align:left;width:19.928cm; " class="ce41"><p><span class="T15">3D genome browser: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/">http://3dgenome.fsm.northwestern.edu/</a></span></p><p><span class="T15">TAD maps: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce41"><p><span class="T15">ESC TAD map directly obtained from: </span><span class="T15"><a href="http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip">http://3dgenome.fsm.northwestern.edu/downloads/hg19.TADs.zip</a></span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro4"><td rowspan="2" style="text-align:left;width:3.933cm; " class="ce36"><p>Neurodevelopmental</p></td><td style="text-align:left;width:5.644cm; " class="ce42"><p>PfcGw15</p></td><td style="text-align:left;width:19.336cm; " class="ce42"><p>Brain prefrontal cortex Gestation Week 15 </p><p>For +info: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a> </p></td><td style="text-align:left;width:11.042cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p></td><td style="text-align:left;width:13.914cm; " class="ce42"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p><span class="T15">(Peaks were directly obtained from source)</span></p></td><td style="text-align:left;width:11.067cm; " class="ce42"><p><span class="T20">From database: </span><span class="T20"><a href="https://www.brainspan.org/static/home">https://www.brainspan.org/static/home</a></span></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><span class="T22">Expression values obtained from file: summarized to genes file</span></p><p><span class="T22">Given that gestational age is 2 weeks longer than conceptional age,  post conception week 13 (pcw13) samples information was considered to match with chip-seq gestation week 15 data</span></p><p><span class="T23">Expression value computed as the average of the pcw13 samples: VFC (ventrolateral prefrontal cortex), MFC[anterior (rostral) cingulate (medial prefrontal) cortex] and DFC(dorsolateral prefrontal cortex)</span></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><a href="https://doi.org/10.1016/j.celrep.2016.10.061">https://doi.org/10.1016/j.celrep.2016.10.061</a></p></td><td style="text-align:left;width:24.857cm; " class="ce42"><p>Brain Prefrontal Cortex TAD map, generated from CO (prefrontal cortex) boundary map provided in the referenced source.</p><p>The Excelfile containing the boundary maps can be found here:</p><p> <a href="https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx">https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx</a></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro4"><td style="text-align:left;width:5.644cm; " class="ce42"><p>PfcGw18</p></td><td style="text-align:left;width:19.336cm; " class="ce42"><p>Brain prefrontal cortex Gestation Week 18</p><p>For +info: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a> </p></td><td style="text-align:left;width:11.042cm; " class="ce42"><p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p></td><td style="text-align:left;width:13.914cm; " class="ce42"><p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p><p>(Peaks were directly obtained from source)</p></td><td style="text-align:left;width:11.067cm; " class="ce42"><p><span class="T21">From database: </span><span class="T21"><a href="https://www.brainspan.org/static/home">https://www.brainspan.org/static/home</a></span></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce47"><p><span class="T22">Expression values obtained from file: summarized to genes file</span></p><p><span class="T22">Given that gestational age is 2 weeks longer than conceptional age,  post conception week 16 (pcw16) samples information was considered to match with chip-seq gestation week 18 data</span></p><p><span class="T22">Expression value computed as the average of the pcw16 samples: VFC (ventrolateral prefrontal cortex), MFC[anterior (rostral) cingulate (medial prefrontal) cortex] and DFC(dorsolateral prefrontal cortex)</span></p><p> </p></td><td style="text-align:left;width:19.928cm; " class="ce42"><p><span class="T17"><a href="https://doi.org/10.1016/j.celrep.2016.10.061">https://doi.org/10.1016/j.celrep.2016.10.061</a></span></p></td><td style="text-align:left;width:24.857cm; " class="ce42"><p>Brain Prefrontal Cortex TAD map, generated from CO (prefrontal cortex) boundary map provided in the referenced source.</p><p>The Excelfile containing the boundary maps can be found here:</p><p> <a href="https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx">https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx</a></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro5"><td rowspan="2" style="text-align:left;width:3.933cm; " class="ce38"><p>Vision-Eye</p></td><td style="text-align:left;width:5.644cm; " class="ce43"><p>Retina</p></td><td style="text-align:left;width:19.336cm; " class="ce43"><p>Retina (from Adults)</p><p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p></td><td style="text-align:left;width:11.042cm; " class="ce43"><p><span class="T18"><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></span><span class="T18"> </span></p></td><td style="text-align:left;width:13.914cm; " class="ce43"><p><span class="T15">Liftover of enhancer coordinates from hg38 to hg19</span>, as provided by source</p><p>(derived of ATAC peaks overlapping H3K27ac peaks) .</p><p>In addition enhancers &lt; 2.5kb from any protein coding TSS were discarded.</p></td><td style="text-align:left;width:11.067cm; " class="ce43"><p><span class="T19"><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></span><span class="T19"> </span></p></td><td style="text-align:left;width:19.928cm; " class="ce43"><p>FPKMs obtained upon reads mapping with Hisat2 and gene expression quantification with Cufflinks</p></td><td style="text-align:left;width:19.928cm; " class="ce43"><p><a href="https://pubmed.ncbi.nlm.nih.gov/36207300/">https://pubmed.ncbi.nlm.nih.gov/36207300/</a></p></td><td style="text-align:left;width:24.857cm; " class="ce43"><p>Retina TAD map obtained from source after liftovering coordinates from hg38 to hg19. </p><p>Since no TADs for chrX were provided in the source, those from ESCs were considered as reference for chrX.</p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro5"><td style="text-align:left;width:5.644cm; " class="ce43"><p>RPE</p></td><td style="text-align:left;width:19.336cm; " class="ce43"><p>Retina Pigment Epithelium (from Adults)</p><p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a> </p></td><td style="text-align:left;width:11.042cm; " class="ce43"><p><span class="T19"><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></span><span class="T19"> </span></p></td><td style="text-align:left;width:13.914cm; " class="ce43"><p><span class="T15">Liftover of enhancer coordinates from hg38 to hg19, as provided by source</span></p><p><span class="T15">(derived of Dnase-seq peaks overlapping H3K27ac peaks) .</span></p><p><span class="T15">In addition enhancers &lt; 2.5kb from any protein coding TSS were discarded.</span></p></td><td style="text-align:left;width:11.067cm; " class="ce43"><p><span class="T19"><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></span><span class="T19"> </span></p></td><td style="text-align:left;width:19.928cm; " class="ce43"><p>FPKMs obtained upon reads mapping with Hisat2 and gene expression quantification with Cufflinks</p></td><td style="text-align:left;width:19.928cm; " class="ce43"><p><a href="https://pubmed.ncbi.nlm.nih.gov/36207300/">https://pubmed.ncbi.nlm.nih.gov/36207300/</a></p></td><td style="text-align:left;width:24.857cm; " class="ce43"><p>Retina TAD map obtained from source after liftovering coordinates from hg38 to hg19.</p><p><span class="T15">Since no TADs for chrX were provided in the source, those from ESCs were considered as reference for chrX.</span></p></td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce45"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce46"> </td><td style="text-align:left;width:19.928cm; " class="ce46"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="ce40"> </td><td style="text-align:left;width:5.644cm; " class="ce40"> </td><td style="text-align:left;width:19.336cm; " class="ce40"> </td><td style="text-align:left;width:11.042cm; " class="ce40"> </td><td style="text-align:left;width:13.914cm; " class="ce40"> </td><td style="text-align:left;width:11.067cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:19.928cm; " class="ce40"> </td><td style="text-align:left;width:24.857cm; " class="ce40"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td><td style="text-align:left;width:2.258cm; " class="ce45"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="Default"> </td><td style="text-align:left;width:5.644cm; " class="Default"> </td><td style="text-align:left;width:19.336cm; " class="Default"> </td><td style="text-align:left;width:11.042cm; " class="Default"> </td><td style="text-align:left;width:13.914cm; " class="Default"> </td><td style="text-align:left;width:11.067cm; " class="Default"> </td><td style="text-align:left;width:19.928cm; " class="Default"> </td><td style="text-align:left;width:19.928cm; " class="Default"> </td><td style="text-align:left;width:24.857cm; " class="Default"> </td><td style="text-align:left;width:2.258cm; " class="ce48"> </td><td style="text-align:left;width:2.258cm; " class="Default"> </td></tr><tr class="ro1"><td style="text-align:left;width:3.933cm; " class="Default"> </td><td style="text-align:left;width:5.644cm; " class="Default"> </td><td style="text-align:left;width:19.336cm; " class="Default"> </td><td style="text-align:left;width:11.042cm; " class="Default"> </td><td style="text-align:left;width:13.914cm; " class="Default"> </td><td style="text-align:left;width:11.067cm; " class="Default"> </td><td style="text-align:left;width:19.928cm; " class="Default"> </td><td style="text-align:left;width:19.928cm; " class="Default"> </td><td style="text-align:left;width:24.857cm; " class="Default"> </td><td style="text-align:left;width:2.258cm; " class="ce48"> </td><td style="text-align:left;width:2.258cm; " class="Default"> </td></tr></table></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cell types and genomic data by reference genome | POSTRE</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7fa; color: #22344a; font: 1rem/1.6 Arial, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1, h2, h3, h4 { line-height: 1.25; }
+    h1 { margin: 0 0 .5rem; color: #1d3354; }
+    h2 { margin: 0 0 .75rem; }
+    h3 { margin: 0; }
+    h4 { margin: 0 0 .4rem; font-size: 1rem; color: #1d3354; }
+    p { margin: 0 0 .7rem; }
+    a { color: #185b86; overflow-wrap: anywhere; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #e39b2c; outline-offset: 3px; }
+    .intro { max-width: 70ch; color: #4c5d70; }
+    .genome-prompt { max-width: 70ch; margin-top: 1.5rem; padding: .75rem 1rem; border-left: 4px solid #1d3354; background: #e7f1f8; font-weight: bold; }
+    .genome-picker { display: flex; gap: .5rem; margin: 1.75rem 0; }
+    .genome-picker button { padding: .65rem 1.3rem; border: 2px solid #1d3354; border-radius: .4rem; background: #fff; color: #1d3354; font: inherit; font-weight: bold; cursor: pointer; }
+    .genome-picker button[aria-pressed="true"] { background: #1d3354; color: #fff; }
+    .genome-panel[hidden] { display: none; }
+    .phenotype { margin: 1rem 0; border: 1px solid #d4dfe9; border-radius: .6rem; background: #fff; overflow: hidden; }
+    .phenotype > summary { padding: 1rem 1.25rem; color: #1d3354; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+    .phenotype > summary:hover { background: #edf4f8; }
+    .phenotype-content { padding: .25rem 1.25rem 1.25rem; display: grid; gap: 1rem; }
+    .cell-card { padding: 1.25rem; border: 1px solid #d4dfe9; border-radius: .5rem; background: #fbfdff; }
+    .cell-card > h3 { display: inline-block; padding: .35rem .75rem; border-radius: .35rem; background: #1d3354; color: #fff; font-size: 1.25rem; }
+    .cell-description { margin-top: .65rem; }
+    .data-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .data-grid section { min-width: 0; padding-top: .75rem; border-top: 2px solid #c7dce8; }
+    .data-grid .label { margin: .75rem 0 .25rem; color: #4c5d70; font-size: .9rem; font-weight: bold; }
+    .data-grid p:last-child, .cell-description p:last-child { margin-bottom: 0; }
+    .hg38-note { margin: 1rem 0; padding: 1.25rem 1.5rem; border-left: 4px solid #39799b; border-radius: .4rem; background: #e7f1f8; }
+    .hg38-note b { display: block; color: #1d3354; }
+    .hg38-note p { margin: .25rem 0 0; }
+    @media (max-width: 720px) {
+      main { padding: 1.5rem 1rem 3rem; }
+      .data-grid { grid-template-columns: 1fr; }
+      .phenotype-content { padding: .25rem .75rem .75rem; }
+      .cell-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cell types and genomic data</h1>
+    <p class="intro">Explore the data sources and processing methods used for each reference genome.</p>
+    <p id="genome-prompt" class="genome-prompt">Select a reference genome to view its data.</p>
+    <nav class="genome-picker" aria-label="Reference genome">
+      <button type="button" aria-controls="hg19-panel" aria-pressed="false" data-genome="hg19">hg19</button>
+      <button type="button" aria-controls="hg38-panel" aria-pressed="false" data-genome="hg38">hg38</button>
+    </nav>
+    <section id="hg19-panel" class="genome-panel" aria-label="hg19 data" hidden>
+      <h2>hg19</h2>
+      <p>Select a phenotype to see its cell types and associated genomic data.</p>
+      <details class="phenotype">
+        <summary>Cardiovascular (4)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Day 5</h3>
+            <div class="cell-description">
+              <p>Day 5 cardiac mesodermal cells, from 80 days ESC differentiation towards ventricular cardiomyocytes</p>
+              <p>For + info: <a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs directly obtained from source</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Map preparation</p>
+              <p>TAD map generated upon processing Day 5 cardiomyocyte differentiation HiC data.</p>
+              <p>TADs were called with the usage of the tool DomainCaller by considering the 50kb contact matrices in the .hic files</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 7</h3>
+            <div class="cell-description">
+              <p>Day 7 cardiac progenitors, from 80 days ESC differentiation towards ventricular cardiomyocytes</p>
+              <p>For + info: <a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs directly obtained from source</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Map preparation</p>
+              <p>TAD map generated upon processing Day 7 cardiomyocyte differentiation HiC data.</p>
+              <p>TADs were called with the usage of the tool DomainCaller by considering the 50kb contact matrices in the .hic files</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 15</h3>
+            <div class="cell-description">
+              <p>Day 15 primitive cardiomyocytes, from 80 days ESC differentiation towards ventricular cardiomyocytes</p>
+              <p>For + info: <a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs directly obtained from source</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Map preparation</p>
+              <p>TAD map generated upon processing Day 15 cardiomyocyte differentiation HiC data.</p>
+              <p>TADs were called with the usage of the tool DomainCaller by considering the 50kb contact matrices in the .hic files</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 80</h3>
+            <div class="cell-description">
+              <p>Day 80 ventricular cardiomiocytes, from 80 days ESC differentiation towards ventricular cardiomyocytes</p>
+              <p>For + info: <a href="https://www.nature.com/articles/s41588-019-0479-7">https://www.nature.com/articles/s41588-019-0479-7</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs directly obtained from source</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1038/s41588-019-0479-7">https://doi.org/10.1038/s41588-019-0479-7</a></p>
+                <p class="label">Map preparation</p>
+              <p>TAD map generated upon processing Day 80 cardiomyocyte differentiation HiC data.</p>
+              <p>TADs were called with the usage of the tool DomainCaller by considering the 50kb contact matrices in the .hic files</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Head-Neck (3)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Neural Crest Early</h3>
+            <div class="cell-description">
+              <p>Neural Crest Data of hNCC differentiation</p>
+              <p>This NC data corresponds with an early and heterogeneous stage of NC differentiation</p>
+              <p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/22981823/">https://pubmed.ncbi.nlm.nih.gov/22981823/</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876</a></p>
+                <p class="label">Annotation method</p>
+              <p>p300 peak, intersecting H3K27ac peak, with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called upon reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28876</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs obtained upon reads mapping with Tophat2 and gene expression quantification with Cufflinks</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The ESC TAD map was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Neural Crest Late</h3>
+            <div class="cell-description">
+              <p>Neural Crest Data of hNCC differentiation</p>
+              <p>P4 differentiation stage, it corresponds with a later and more homogeneous stage of NC differentation in comparison with Neural Crest Early</p>
+              <p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/26365491/">https://pubmed.ncbi.nlm.nih.gov/26365491/</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751</a></p>
+                <p class="label">Annotation method</p>
+              <p>p300 peak, intersecting H3K27ac peak, with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called upon reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE70751</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs obtained upon reads mapping with Tophat2 and gene expression quantification with Cufflinks</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The ESC TAD map was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>PalateCS20</h3>
+            <div class="cell-description">
+              <p>Embryonic Palate Carnagie Stage 20</p>
+              <p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/29719267/">https://pubmed.ncbi.nlm.nih.gov/29719267/</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/29719267/">https://pubmed.ncbi.nlm.nih.gov/29719267/</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called with Macs2 using the provided alignment files (tagAlign))</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p>
+                <p class="label">Quantification method</p>
+              <p>To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Palate1 sample were converted into bam files with bedToBam tool.</p>
+              <p>Next FPKMs were computed with Cufflinks.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The ESC TAD map was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Limbs (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>EmbryonicLimb1</h3>
+            <div class="cell-description">
+              <p>Embryonic Lower Limb data of entire limb buds, Carnegie Stages 14-19</p>
+              <p>For +info: <a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p>
+                <p class="label">Quantification method</p>
+              <p>To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Lower Limb samples were converted into bam files with bedToBam tool.</p>
+              <p>Next FPKMs were computed with Cufflinks.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The ESC TAD map was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>EmbryonicLimb2</h3>
+            <div class="cell-description">
+              <p>Embryonic Upper Limb data of entire limb buds, Carnegie Stages 14-19</p>
+              <p>For +info: <a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.nature.com/articles/s41467-020-17305-2">https://www.nature.com/articles/s41467-020-17305-2</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were called after reads mapping with Bowtie2 with Macs2)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://elifesciences.org/articles/15657">https://elifesciences.org/articles/15657</a></p>
+                <p class="label">Quantification method</p>
+              <p>To obtain the FPKMs, first, the bedfiles containing the reads mapping coordinates (.unique.bed12) for Upper Limb samples were converted into bam files with bedToBam tool.</p>
+              <p>Next FPKMs were computed with Cufflinks.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The ESC TAD map was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Liver - Biliary System (1)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>AdultLiver</h3>
+            <div class="cell-description">
+              <p>Adult liver data.</p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq and ATAC-seq sources</p>
+                <p>H3K27ac ChIP-seq from two adult liver samples in ENCODE: <a href="https://www.encodeproject.org/experiments/ENCSR230IMS/">ENCSR230IMS</a> and <a href="https://www.encodeproject.org/experiments/ENCSR678LND/">ENCSR678LND</a>.</p>
+                <p>ATAC-seq from two adult liver right-lobe samples in ENCODE: <a href="https://www.encodeproject.org/experiments/ENCSR952SPO/">ENCSR952SPO</a> and <a href="https://www.encodeproject.org/experiments/ENCSR685ZMP/">ENCSR685ZMP</a>.</p>
+                <p class="label">Annotation method</p>
+                <p>Consensus ATAC peaks from both samples (fold change &gt; 4; q value &lt; 0.01) were obtained and lifted over from hg38 to hg19. They were retained where they overlapped hg19 consensus H3K27ac peaks from both samples (fold change &gt; 3; q value &lt; 0.01), extended by 500 bp. Regions within 5 kb of a protein-coding TSS were excluded.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+                <p>Adult liver bulk tissue expression from the <a href="https://gtexportal.org/home/">GTEx Portal</a> (v10 gene TPM data).</p>
+                <p class="label">Quantification method</p>
+                <p>For each gene, the median TPM across the available adult liver samples was used as the reference expression value.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Map preparation</p>
+                <p>The H1-ESC TAD map from Dixon (2015) was used for AdultLiver. It was downloaded from <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser 1.0</a>.</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Neurodevelopmental (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>PfcGw15</h3>
+            <div class="cell-description">
+              <p>Brain prefrontal cortex Gestation Week 15</p>
+              <p>For +info: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were directly obtained from source)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p>From database: <a href="https://www.brainspan.org/static/home">https://www.brainspan.org/static/home</a></p>
+                <p class="label">Quantification method</p>
+              <p>Expression values obtained from file: summarized to genes file</p>
+              <p>Given that gestational age is 2 weeks longer than conceptional age, post conception week 13 (pcw13) samples information was considered to match with chip-seq gestation week 15 data</p>
+              <p>Expression value computed as the average of the pcw13 samples: VFC (ventrolateral prefrontal cortex), MFC[anterior (rostral) cingulate (medial prefrontal) cortex] and DFC(dorsolateral prefrontal cortex)</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1016/j.celrep.2016.10.061">https://doi.org/10.1016/j.celrep.2016.10.061</a></p>
+                <p class="label">Map preparation</p>
+              <p>Brain Prefrontal Cortex TAD map, generated from CO (prefrontal cortex) boundary map provided in the referenced source.</p>
+              <p>The Excelfile containing the boundary maps can be found here:</p>
+              <p><a href="https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx">https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx</a></p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>PfcGw18</h3>
+            <div class="cell-description">
+              <p>Brain prefrontal cortex Gestation Week 18</p>
+              <p>For +info: <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268">https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149268</a></p>
+                <p class="label">Annotation method</p>
+              <p>H3K27ac peak with distance &gt; 10Kb to protein coding TSS</p>
+              <p>(Peaks were directly obtained from source)</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p>From database: <a href="https://www.brainspan.org/static/home">https://www.brainspan.org/static/home</a></p>
+                <p class="label">Quantification method</p>
+              <p>Expression values obtained from file: summarized to genes file</p>
+              <p>Given that gestational age is 2 weeks longer than conceptional age, post conception week 16 (pcw16) samples information was considered to match with chip-seq gestation week 18 data</p>
+              <p>Expression value computed as the average of the pcw16 samples: VFC (ventrolateral prefrontal cortex), MFC[anterior (rostral) cingulate (medial prefrontal) cortex] and DFC(dorsolateral prefrontal cortex)</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://doi.org/10.1016/j.celrep.2016.10.061">https://doi.org/10.1016/j.celrep.2016.10.061</a></p>
+                <p class="label">Map preparation</p>
+              <p>Brain Prefrontal Cortex TAD map, generated from CO (prefrontal cortex) boundary map provided in the referenced source.</p>
+              <p>The Excelfile containing the boundary maps can be found here:</p>
+              <p><a href="https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx">https://www.cell.com/cms/10.1016/j.celrep.2016.10.061/attachment/c3954472-3378-4fd7-aa33-9a2d085f7bbd/mmc4.xlsx</a></p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Pituitary (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>NormalPituitary</h3>
+            <div class="cell-description">
+              <p>Normal adult anterior pituitary tissue, with gene expression derived from three pituitary samples.</p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq and ATAC-seq source</p>
+                <p>H3K27ac ChIP-seq and ATAC-seq data from normal adult anterior pituitary samples. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Annotation method</p>
+                <p>ATAC peaks from two samples were filtered (fold change &gt; 4; q value &lt; 0.05), combined and merged. Peaks more than 5 kb from a protein-coding TSS and within 500 bp of an H3K27ac peak (fold change &gt; 2; p value &lt; 0.05) were selected as enhancers. The resulting coordinates were lifted over from hg38 to hg19.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+                <p>RNA-seq from three normal adult anterior pituitary samples. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Quantification method</p>
+                <p>Reads were aligned to hg19 with two-pass STAR; gene expression was converted to RPKM, then averaged across the three samples for each gene.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+                <p>hESC TAD map associated with <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116862">GSE116862</a>, available through the <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser</a>. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Map preparation</p>
+                <p>The hg38 hESC TAD coordinates were lifted over to hg19.</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>NormalPituitary2</h3>
+            <div class="cell-description">
+              <p>Normal adult pituitary condition using the same enhancer and TAD maps as NormalPituitary, with an independent GTEx gene expression dataset.</p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq and ATAC-seq source</p>
+                <p>The same normal adult anterior pituitary H3K27ac ChIP-seq and ATAC-seq data used for NormalPituitary. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Annotation method</p>
+                <p>The same enhancer map as NormalPituitary: filtered and merged ATAC peaks near H3K27ac peaks, more than 5 kb from a protein-coding TSS, with coordinates lifted over from hg38 to hg19.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+                <p>Normal whole-pituitary bulk RNA-seq expression from the <a href="https://gtexportal.org/home/">GTEx Portal</a>. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Quantification method</p>
+                <p>For each gene, the median TPM across the available GTEx pituitary samples was used as the reference expression value.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+                <p>The same hESC TAD map associated with <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116862">GSE116862</a> used for NormalPituitary. See <a href="https://www.nature.com/articles/s41525-025-00548-7">Trivellin et al. (2026)</a>.</p>
+                <p class="label">Map preparation</p>
+                <p>The hg38 hESC TAD coordinates were lifted over to hg19.</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Vision-Eye (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Retina</h3>
+            <div class="cell-description">
+              <p>Retina (from Adults)</p>
+              <p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+                <p class="label">Annotation method</p>
+              <p>Liftover of enhancer coordinates from hg38 to hg19, as provided by source</p>
+              <p>(derived of ATAC peaks overlapping H3K27ac peaks) .</p>
+              <p>In addition enhancers &lt; 2.5kb from any protein coding TSS were discarded.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs obtained upon reads mapping with Hisat2 and gene expression quantification with Cufflinks</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/36207300/">https://pubmed.ncbi.nlm.nih.gov/36207300/</a></p>
+                <p class="label">Map preparation</p>
+              <p>Retina TAD map obtained from source after liftovering coordinates from hg38 to hg19.</p>
+              <p>Since no TADs for chrX were provided in the source, those from ESCs were considered as reference for chrX.</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>RPE</h3>
+            <div class="cell-description">
+              <p>Retina Pigment Epithelium (from Adults)</p>
+              <p>For +info: <a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+            </div>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p class="label">ChIP-seq source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+                <p class="label">Annotation method</p>
+              <p>Liftover of enhancer coordinates from hg38 to hg19, as provided by source</p>
+              <p>(derived of Dnase-seq peaks overlapping H3K27ac peaks) .</p>
+              <p>In addition enhancers &lt; 2.5kb from any protein coding TSS were discarded.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p class="label">RNA-seq source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/32265282/">https://pubmed.ncbi.nlm.nih.gov/32265282/</a></p>
+                <p class="label">Quantification method</p>
+              <p>FPKMs obtained upon reads mapping with Hisat2 and gene expression quantification with Cufflinks</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p class="label">Hi-C source</p>
+              <p><a href="https://pubmed.ncbi.nlm.nih.gov/36207300/">https://pubmed.ncbi.nlm.nih.gov/36207300/</a></p>
+                <p class="label">Map preparation</p>
+              <p>Retina TAD map obtained from source after liftovering coordinates from hg38 to hg19.</p>
+              <p>Since no TADs for chrX were provided in the source, those from ESCs were considered as reference for chrX.</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section id="hg38-panel" class="genome-panel" aria-label="hg38 data" hidden>
+      <h2>hg38</h2>
+      <p>Select a phenotype to see its cell types and associated genomic data.</p>
+      <div class="hg38-note">
+        <b>TAD Map Note: </b>In the hg38 version, a human embryonic stem cell (hESC)-derived TAD map is applied by default across all cell types. This standardized approach was chosen because (i) this reference map has proven robust in resolving a wide range of enhanceropathy cases, and (ii) systematically benchmarking cell-type-specific TAD maps is impractical, particularly since no single map properly captures all regulatory domains across the genome. Users interested in <strong>using a different TAD map as reference</strong> can upload a TAD map via the TAD submission box in the Advanced Parameters [+] section or through the dedicated argument in the POSTRE R function. Uploaded TAD maps must be in BED format, where each line represents a TAD and the first 3 columns are: chr, start and end. Several TAD maps can be found in public resources, such as the <a href="https://3dgenome.fsm.northwestern.edu/">3D Genome Browser</a>.
+      </div>
+      <details class="phenotype">
+        <summary>Cardiovascular (4)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Day 5</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 7</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 15</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Day 80</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Head-Neck (3)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Neural Crest Early</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>Neural Crest Late</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>PalateCS20</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Limbs (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>EmbryonicLimb1</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>EmbryonicLimb2</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Liver - Biliary System (1)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>AdultLiver</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Neurodevelopmental (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>PfcGw15</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>PfcGw18</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Pituitary (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>NormalPituitary</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>NormalPituitary2</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+      <details class="phenotype">
+        <summary>Vision-Eye (2)</summary>
+        <div class="phenotype-content">
+          <article class="cell-card">
+            <h3>Retina</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+          <article class="cell-card">
+            <h3>RPE</h3>
+            <div class="data-grid">
+              <section aria-label="Enhancers">
+                <h4>Enhancers</h4>
+                <p>Enhancer coordinates from the corresponding hg19 cell type were lifted over to hg38.</p>
+              </section>
+              <section aria-label="Gene expression">
+                <h4>Gene expression</h4>
+                <p>Same RNA-seq data as the corresponding hg19 cell type.</p>
+              </section>
+              <section aria-label="TAD maps">
+                <h4>TAD maps</h4>
+                <p>hESC TAD map (see TAD Map Note above)</p>
+              </section>
+            </div>
+          </article>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script>
+    const genomeButtons = document.querySelectorAll('.genome-picker button');
+    genomeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('genome-prompt').hidden = true;
+        document.getElementById(button.getAttribute('aria-controls'))
+          .querySelectorAll('.phenotype').forEach(phenotype => {
+            phenotype.open = false;
+          });
+        genomeButtons.forEach(candidate => {
+          const selected = candidate === button;
+          candidate.setAttribute('aria-pressed', String(selected));
+          document.getElementById(candidate.getAttribute('aria-controls')).hidden = !selected;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

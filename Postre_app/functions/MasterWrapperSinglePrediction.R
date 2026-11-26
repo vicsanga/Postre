@@ -15,12 +15,14 @@ source(file = "functions/graphicalSummary_generation.R",local = TRUE)
 source(file = "functions/graphSummary_imgLoader.R",local = TRUE)
 source(file = "functions/plots_RegulatoryEnvironmentChanges.R",local = TRUE)
 source(file = "functions/plots_geneSusceptibility.R",local = TRUE)
+source(file = "functions/lazyReport_helpers.R",local = TRUE)
 
 
-masterWrapperSinglePrediction<-function(patientInfo,minScore, highScore, runMode, user_tadMapInfo, MultiDataList){
+masterWrapperSinglePrediction<-function(patientInfo,minScore, highScore, runMode, user_tadMapInfo, PredictionData,
+                                        lazyReportSource = "single_submission"){
   
   ##Initial Prediction
-  patientResults<-master_scoring_function(patientInfo = patientInfo, runMode = runMode, user_tadMapInfo = user_tadMapInfo, MultiDataList = MultiDataList)
+  patientResults<-master_scoring_function(patientInfo = patientInfo, runMode = runMode, user_tadMapInfo = user_tadMapInfo, PredictionData = PredictionData)
 
   #############################################################
   ## Check whether there are genes associated with the SV
@@ -31,21 +33,10 @@ masterWrapperSinglePrediction<-function(patientInfo,minScore, highScore, runMode
     ##Just do nothing
   }else if(patientResults$Status == "OK"){
     
-    ##Compute the normal and expected graphics and reports
-    ##Generating graphical summary for the interesting genes
-    #Interesting genes are tracked on the returned object
-    
-    ##Graphical summary generation always generate a useless warning, remove
-    patientResults<-suppressWarnings(
-      graphicalSummary_generation(patientResults = patientResults,
-                                  minPathogenicScore = minScore)
-      )
-    
-    ##Generating EnhancerLanscapeChanges Barplots
-    plots_regulatoryEnvironmentChanges(patientResults = patientResults)
-    
-    ##Generating geneSusceptibility to GOF|LOF section plots
-    plots_geneSusceptibility(patientResults = patientResults)
+    ##Track the report units that can be generated later on demand.
+    ##No graphical abstracts or full reports are created during Submit.
+    patientResults$genesConditions_ToReport<-get_reportUnits_fromSummaryMatrix(patientResults = patientResults,
+                                                                               minRequiredScore = minScore)
     
     ###################################
     ## CREATING MAIN RESULTS PAGE
@@ -53,7 +44,8 @@ masterWrapperSinglePrediction<-function(patientInfo,minScore, highScore, runMode
     
     patientResults$heatmapSummary<-heatmap_summaryResults(patientResults = patientResults,
                                                           minRequiredScore = minScore,
-                                                          highScore = highScore )
+                                                          highScore = highScore,
+                                                          lazyReportSource = lazyReportSource)
     
     #######################################################################################
     ## Error Control, specifying it again "confirming"

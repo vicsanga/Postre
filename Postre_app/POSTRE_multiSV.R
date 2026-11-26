@@ -5,7 +5,7 @@
 ### DO NOT MODIFY ANYTHING
 
 # This script generates the function:
-# POSTRE_multiSV(SVs, pathTo_Postre_app_Folder, userTADmap=NULL, runMode="Standard", genePhenoMatch="yes")
+# POSTRE_multiSV()
 # Which allows to use POSTRE in an R script with just a function
 # To use POSTRE_multiSV in an R script check instructions in POSTRE GitHub page https://github.com/vicsanga/Postre
 
@@ -13,16 +13,18 @@
 ## Generating POSTRE_multiSV function
 ########################################
 
-POSTRE_multiSV<-function(SVs=NULL, pathTo_Postre_app_Folder=NULL, userTADmap=NULL, runMode="Standard", genePhenoMatch="Yes", returnExtraStats="No"){
+POSTRE_multiSV<-function(SVs=NULL, pathTo_Postre_app_Folder=NULL, refGenome,
+                         userTADmap=NULL, runMode="Standard", genePhenoMatch="Yes",
+                         returnExtraStats="No"){
 
 if(is.null(SVs)){
     
 cat('
 
 The function presents the following signature:
-POSTRE_multiSV(SVs=NULL, pathTo_Postre_app_Folder=NULL, userTADmap=NULL, runMode="Standard", genePhenoMatch="Yes", )
+POSTRE_multiSV(SVs=NULL, pathTo_Postre_app_Folder=NULL, refGenome, userTADmap=NULL, runMode="Standard", genePhenoMatch="Yes", returnExtraStats="No")
 
-It is mandatory to provide the values for 2 arguments: SVs and pathTo_Postre_app_Folder
+It is mandatory to provide the values for the following arguments: SVs, pathTo_Postre_app_Folder and refGenome.
 
 
 ####################################################
@@ -35,11 +37,11 @@ SVs
 ####
 Data frame with 7 columns containing SVs information (you can use as test file any of those provided in the GitHub testFiles folder)
  Column 1: Chromosome for the breakpoint 1
- Column 2: Genomic coordinates (hg19) for the breakpoint 1. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.
+ Column 2: Genomic coordinates for breakpoint 1. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.
  Column 3: Chromosome for the breakpoint 2
- Column 4: Genomic coordinates (hg19) for the breakpoint 2. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.
+ Column 4: Genomic coordinates for breakpoint 2. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.
  Column 5: Structural Variant Type. Current options: Inversion, Translocation, Deletion or Duplication.
- Column 6: Comma separated list of phenotypes associated with the structural variant. Current options are: head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye, liver_biliary_system or pituitary. For instance: head_neck,neurodevelopmental,cardiovascular.
+ Column 6: Comma separated list of phenotypes associated with the structural variant. Both reference genomes support head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye, liver_biliary_system and pituitary.
  Column 7: Structural variant unique identifier e.g. (Patient1_SV3)
 
  Note: For the case of structural variants happening strictly in one chromosome (deletions, inversions, duplications) the breakpoint 1 is the one associated with a smaller genomic coordinate, and the breakpoint 2 the one associated with a larger genomic coordinate. For translocations, it does not matter.
@@ -50,6 +52,12 @@ pathTo_Postre_app_Folder
 ###########################
 After downloading POSTRE GitHub repository, uncompress it and provide the path to "Postre_app" folder:
  i.e. pathTo_Postre_app_Folder="/home/victor/Downloads/Postre-main/Postre_app"
+
+################################
+refGenome (reference genome)
+################################
+Reference Genome associated with the genomic coordinates.
+Specify "hg38" or "hg19". No reference genome is assumed.
 
 ##############
  userTADmap
@@ -69,7 +77,6 @@ genePhenoMatch
 2 options ("Yes","No")
  if "Yes" (default) it is required a known association of the candidate genes with the patient phenotype for being pathogenic candidates (in terms of gene-phenotype association requirements)
  if "No" it is enough for the candidate genes to be associated with any disease to be pathogenic candidates (in terms of gene-phenotype association requirements)
-
 
 #####################################################
 Information about output object
@@ -115,6 +122,11 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
     
     return(NULL)
   }
+
+  if(missing(refGenome)){
+    stop("Specify refGenome = 'hg19' or 'hg38'. This argument is mandatory since Nov 2026 update.",
+         call. = FALSE)
+  }
   
   
   
@@ -126,6 +138,7 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
   #Setting as working directory Postre_app folder
   if(dir.exists(pathTo_Postre_app_Folder)){
     setwd(pathTo_Postre_app_Folder)
+    on.exit(setwd(user_workingDirectory), add = TRUE)
   }else{
     cat('Error: The path to Postre_app folder does not exist. Did you put it correctly? \n')
     return(NULL)
@@ -138,24 +151,17 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
     return(NULL)
   }
   
-  ##############################################
-  consideredPheno<-c("head_neck",
-                     "cardiovascular",
-                     "limbs",
-                     "neurodevelopmental",
-                     "vision_eye",
-                     "liver_biliary_system",
-                     "pituitary"
-                     )
-  
   ####################################
   ###Let's load required Functions
   ####################################
   source("scripts_To_Load_Data/metaFunctionLoad.R", local = TRUE)
-  
-  ##Required object for Single Prediction
-  ##Loading multidata object, to avoid multiple reloading
-  load("data/MultiDataList.RData")
+
+  if(length(refGenome) != 1L || is.na(refGenome) ||
+     !refGenome %in% names(genome_builds)){
+    stop("Unsupported reference genome: use 'hg19' or 'hg38'.", call. = FALSE)
+  }
+  consideredPheno<-get_supported_phenotypes(refGenome)
+  CommonDataList<-load_common_data()
   
   ##Scores For Considering Relevant result
   ##minRequired scores for heatmap coloring and geneReport generation
@@ -164,6 +170,10 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
   
   relevantChr<-c(paste("chr",1:22,sep = ""), "chrX")##chrY excluded not all data available for chrY
   
+  if(ncol(SVs) != 7L){
+    stop("Each row describing an SV must have exactly seven columns.", call. = FALSE)
+  }
+
   ##Setting column and row names to SVs file
   colnames(SVs)<-c("chr_Break1","coord_Break1","chr_Break2",
                          "coord_Break2","TypeSV","Phenotype","patientID") ##For internal usage, patientID, for frontEnd SV_ID. To clearly show that a patient can carry multiple SVs
@@ -179,6 +189,9 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
   
   SVs$chr_Break2<-as.character(SVs$chr_Break2)
   SVs$coord_Break2<-as.character(SVs$coord_Break2)
+  SVs$Phenotype<-vapply(
+    as.character(SVs$Phenotype), normalize_phenotype_field, character(1)
+  )
   
   ###########################################
   ## Handling parameters & adding to table
@@ -186,10 +199,12 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
   
   SVs$runMode<-runMode
   SVs$genePhenoConsideration<-genePhenoMatch
-  SVs$refGenome<-"hg19"
+  SVs$refGenome<-refGenome
   SVs$userTADmap<-"no" ##Default option, used for UCSC warning when yes to upload TAD coord
   
   SVs$includeCellTypeAgnosticPred<-"no" ##KEPT like this until feature implemented
+
+  PredictionData<-load_prediction_data(CommonDataList, refGenome)
   
   #For user TAD map, in principle is set to FALSE to track whether processing done
   userTadProcessed<-FALSE
@@ -245,18 +260,30 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
               ##So, not processed yet
               ##Do processing
               
-              colnames(userTADmap)<-c("chr","start","end") 
-              
+              if(!is.data.frame(userTADmap) || ncol(userTADmap) < 3L){
+                stop("userTADmap must contain at least three columns: chr, start and end.",
+                     call. = FALSE)
+              }
+              userTADmap<-userTADmap[, 1:3, drop=FALSE]
+              colnames(userTADmap)<-c("chr","start","end")
               ## Filter for chromosomes of interest
               ## Consider all chr among all patients
               patientBreakpoints<-unique(c(SVs$chr_Break1,
                                            SVs$chr_Break2))
               
               ##Thus to speed computations, skiping info of non required chromosomes
-              userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,]
+              userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,,drop=FALSE]
+              if(nrow(userTADmap) == 0L){
+                stop("userTADmap has no domains on chromosomes represented in this batch.",
+                     call. = FALSE)
+              }
               
               ##Getting between TAD map
-              userBetweenTADmap<-getBetweenTADmap(TADmap=userTADmap)
+              userBetweenTADmap<-getBetweenTADmap(
+                TADmap=userTADmap,
+                chromosomeSizes=PredictionData$chromosomeSizes,
+                refGenome=refGenome
+              )
               
               ##Capturing processed information  
               user_tadMapInfo$TAD_map<-userTADmap
@@ -281,12 +308,13 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
           ##In multiple screening we do not generate graphics,so only master_scoring_function used, and not the wrapper for graphics one
   
           patientResults<-suppressWarnings(
-            master_scoring_function(patientInfo = monoPheno_patientInfo, runMode = runMode, user_tadMapInfo=user_tadMapInfo, MultiDataList = MultiDataList)
+            master_scoring_function(patientInfo = monoPheno_patientInfo, runMode = runMode, user_tadMapInfo=user_tadMapInfo, PredictionData = PredictionData)
             )
           
           ##If there was no error patientResults$Status == "OK" or "OK, but NO genes associated with SV"
         },error = function(err){
           patientResults$Status<-"ERROR"
+          patientResults$errorMessage<-conditionMessage(err)
           return(patientResults)
           
         })
@@ -389,11 +417,7 @@ Contains the ids of the SVs which rised an error (if they occur) during their in
   }
 
   
-  ##Defining again as working directory the one that the user was using before executing the function
-  setwd(user_workingDirectory)
-  
   ##Returning output object
   return(outpInfo)
   
 }
-

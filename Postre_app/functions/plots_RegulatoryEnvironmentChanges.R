@@ -6,13 +6,18 @@
 ####################################################################
 source("functions/sv_barplotting.R", local = TRUE)
 source("functions/makingGraphs/regulatoryImpact_directEffects.R",local = TRUE)
-plots_regulatoryEnvironmentChanges<-function(patientResults){
+plots_regulatoryEnvironmentChanges<-function(patientResults, reportUnit_filter = NULL){
 
   ##We are going to store the plots in the same folder than the graphical abstracts www/graphicalSummaries/
   # allGenes<-patientResults$allAffectedGenes_positionalInfo$geneSymbol
   # allPhases<-names(patientResults$resultsPerPhase)
 
-  for(targetElement in patientResults$genesConditions_ToReport){
+  targetElements<-patientResults$genesConditions_ToReport
+  if(is.null(reportUnit_filter) == FALSE){
+    targetElements<-targetElements[targetElements %in% reportUnit_filter]
+  }
+
+  for(targetElement in targetElements){
 
     targetGene<-unlist(strsplit(x = targetElement, split = "_", fixed = TRUE))[1]
     targetMech<-unlist(strsplit(x = targetElement, split = "_", fixed = TRUE))[2]

@@ -11,7 +11,14 @@ cohortResults_Parser<-function(minScore,all_patientResults, consideredPheno, dis
   
   ##Load list of associated phases per Pheno
   source(file = "functions/GenomicData_Loader.R", local = TRUE)
-  pheno_Phases<-retrieve_phenoPhasesList(includesCellTypeAgnosticPred = unique(AllPatientsInfo$includeCellTypeAgnosticPred))
+  cohortBuilds<-unique(as.character(AllPatientsInfo$refGenome))
+  if(length(cohortBuilds) != 1L){
+    stop("A POSTRE cohort must contain exactly one reference genome.", call. = FALSE)
+  }
+  pheno_Phases<-retrieve_phenoPhasesList(
+    includesCellTypeAgnosticPred = unique(AllPatientsInfo$includeCellTypeAgnosticPred),
+    refGenome = cohortBuilds
+  )
   
   
   ##To store results

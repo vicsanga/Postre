@@ -11,7 +11,7 @@ source("functions/haploinsufficiencyScorePlot.R", local = TRUE)
 source("functions/polycombScorePlot.R", local = TRUE)
 
 ##Always gene-expression barplot
-plots_geneSusceptibility<-function(patientResults){
+plots_geneSusceptibility<-function(patientResults, reportUnit_filter = NULL){
   ##We are going to store the plots in the same folder than the graphical abstracts www/graphicalSummaries/
   
   ##HI plot is done just Once per gene, since it is the same, so get all relevant genes upon parsing and then parse again doing the HI score plot
@@ -22,7 +22,12 @@ plots_geneSusceptibility<-function(patientResults){
   ##Same applies for polycomb score
   already_PolyCscore_plotted<-character()
   
-  for(targetElement in patientResults$genesConditions_ToReport){
+  targetElements<-patientResults$genesConditions_ToReport
+  if(is.null(reportUnit_filter) == FALSE){
+    targetElements<-targetElements[targetElements %in% reportUnit_filter]
+  }
+
+  for(targetElement in targetElements){
     ##targetElement<-"TFAP2A_LOF_NeuralCrestLate"
     
     ###I need to know whether the considered gene is selected by means of a 
@@ -240,7 +245,6 @@ plots_geneSusceptibility<-function(patientResults){
     }
   }
 }
-
 
 
 

@@ -30,8 +30,8 @@
       <li><a href="#MultipleSubm">Multiple SV Submission</a></li>
       <li><a href="#ExplorePreviousSVs">Explore Previous SVs</a></li>
       <li><a href="#PathogenicScoreCalculation">Pathogenic score calculation</a></li>
-      <li><a href="#DevStages">Cell Types/Tissues considered per Phenotype</a></li>
-      <li><a href="#RefGenome">Reference genome - GRCh37/hg19</a></li>
+      <li><a href="#DevStages">Cell Types and Genomic data considered per Phenotype and Reference Genome</a></li>
+      <li><a href="#RefGenome">Reference genomes - hg19 and hg38</a></li>
       <li><a href="#PostreInstall">How to install POSTRE?</a></li>
       <li><a href="#Github">POSTRE latest news - Github</a></li>
       <li><a href="#HelpSection">Can we help you?</a></li>
@@ -63,7 +63,7 @@
 </p>
 </div>
     <br><br>
-      <p>By default POSTRE presents in the Single SV Submission box the information for the BOFS patient described in the previous video <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S1934590919301031">Laugsch et al. 2019</a>. To see POSTRE results for this structural variant, click the Submit button in the the <a id="goSinglePage" href="#" role="button" class="btn btn-default action-button">Single SV Submission page</a>.
+      <p>By default POSTRE presents in the Single SV Submission box the information for the BOFS patient described in the previous video <a target="_blank" href="https://www.sciencedirect.com/science/article/pii/S1934590919301031">Laugsch et al. 2019</a>, using hg38 coordinates. To see POSTRE results for this structural variant, click the Submit button in the <a id="goSinglePage" href="#" role="button" class="btn btn-default action-button">Single SV Submission page</a>.
       </p>
       <br>
       In addition, you can find in the table below the description for a set of 10 patients with pathogenic structural variants and a broad variety of responsible mechanisms. You can run the prediction for those genetic rearrangements with the help of the submission box located below the table.
@@ -199,24 +199,24 @@
     <br>
     
       <h2 id="MultipleSubm"> <b>Multiple SV Submission</b> </h2>
-      The Multiple SV Submission box allows the sequential analysis of multiple structural variants (results can be downloaded as txt tables). The SVs may come from just one or multiple patients. The SVs information has to be uploaded in a specific format. The file format consists on 1 line and 7 columns per structural variant. Each structural variant must contain only two breakpoints. The information associated with each column is provided below:
+      The Multiple SV Submission box allows the sequential analysis of multiple structural variants (results can be downloaded as txt tables). The SVs may come from just one or multiple patients. Select one reference genome for the complete set of SVs. The SVs information has to be uploaded in a specific format. The file format consists on 1 line and 7 columns per structural variant. Each structural variant must contain only two breakpoints. The information associated with each column is provided below:
       <br><br>
       <i>Note: For the case of structural variants happening strictly in one chromosome (deletions, inversions, duplications) the breakpoint 1 is the one associated with a smaller genomic coordinate, and the breakpoint 2 the one associated with a larger genomic coordinate. For translocations, it does not matter.</i>
       <br><br>
       <ul>
       <li>Column 1: Chromosome for the breakpoint 1  </li>
-      <li>Column 2: Genomic coordinates for the breakpoint 1. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.  </li>
+      <li>Column 2: Genomic coordinates in the selected reference genome for the breakpoint 1. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.  </li>
       <li>Column 3: Chromosome for the breakpoint 2</li>
-      <li>Column 4: Genomic coordinates for the breakpoint 2. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.</li>
+      <li>Column 4: Genomic coordinates in the selected reference genome for the breakpoint 2. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.</li>
       <li>Column 5: Structural Variant Type. Current options: Inversion, Translocation, Deletion or Duplication.</li>
-      <li>Column 6: Comma separated list of phenotypes associated with the structural variant. Current options are: head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye or liver_biliary_system. For instance: head_neck,neurodevelopmental,cardiovascular.  </li>
+      <li>Column 6: Comma separated list of phenotypes associated with the structural variant. Both builds support head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye, liver_biliary_system and pituitary. For instance: head_neck,neurodevelopmental,cardiovascular.  </li>
       <li>Column 7: Structural variant unique identifier e.g. (Patient1_SV3)</li>
       </ul> 
       
     The data must be stored in a plain text file with column values separated by tabulations
     
     <br><br>
-    An example file can be downloaded <a href="ExampleMultipleSubmission.tsv" target="_blank">here</a>.  Additional test files can also be downloaded from the <a href="https://github.com/vicsanga/Postre/tree/main/testFiles" target="_blank">GitHub-testFiles</a> folder (to download them: (1) click on the file of interest, (2) right-click the "Raw" button at the top of the file, (3) select Save Link As…, (4) choose the location on your computer where you want to save the file, and (5) select Save).
+    An hg19 example file can be downloaded <a href="ExampleMultipleSubmission.tsv" target="_blank">here</a>. The existing test files in the <a href="https://github.com/vicsanga/Postre/tree/main/testFiles" target="_blank">GitHub-testFiles</a> folder also use hg19 coordinates. Select hg19 before submitting these files (to download them: (1) click on the file of interest, (2) right-click the "Raw" button at the top of the file, (3) select Save Link As…, (4) choose the location on your computer where you want to save the file, and (5) select Save).
     
     <br><br>
     Upon the analysis of multiple SVs two main tables are provided. The first one (Results per SV and phenotype) is a table with a pathogenic prediction for each of the SVs and associated phenotypes analyzed. The second one (Results per gene and phenotype) is an aggregation of the pathogenic predictions per gene, phenotype and pathogenic mechanism (coding, long-range). Perform a Multiple SV Submission with one of the test files and check "How to navigate through this page?" section for more details.
@@ -234,7 +234,7 @@ A tutorial video showing how to perform and interpret results for a Multiple SV 
     <br>
     
     <h2 id="ExplorePreviousSVs"> <b>Explore Previous SVs</b> </h2>
-    The Explore Previous SVs page presents the results for the analysis of SVs from different sources/databases. Current results come from the analysis of SVs from <a href="https://pubmed.ncbi.nlm.nih.gov/27841880/" target="_blank">(Redin et al., 2017)</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/31801603/" target="_blank">(Middelkamp et al., 2019)</a>. Only results for SVs where pathogenicity has been predicted are shown.
+    The Explore Previous SVs page presents the results for the analysis of SVs from different sources/databases. Current results come from the analysis of SVs from <a href="https://pubmed.ncbi.nlm.nih.gov/27841880/" target="_blank">(Redin et al., 2017)</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/31801603/" target="_blank">(Middelkamp et al., 2019)</a>. These existing examples and their coordinates use hg19. Only results for SVs where pathogenicity has been predicted are shown.
     
     
     <h2 id="PathogenicScoreCalculation"> <b>Pathogenic score calculation</b> </h2>
@@ -244,20 +244,17 @@ A tutorial video showing how to perform and interpret results for a Multiple SV 
     </div>
     
     
-    <h2 id="DevStages"> <b>Cell Types/Tissues considered per Phenotype</b> </h2>
+    <h2 id="DevStages"> <b>Cell Types and Genomic data considered per Phenotype and Reference Genome</b> </h2>
       If you want to know more about the different cell types/tissues considered for each phenotype, check the 
-    <a href="Supplementary_Data_1.html" target="_blank"> Cell types/tissues per phenotype File </a>. 
+    <a href="Supplementary_Data_1.html" target="_blank"> Cell Types and Genomic data considered per Phenotype and Reference Genome </a>.
     <br>
     <br>
     Are you missing some data? Do you want us to add some data which might be profitable for your research? Tell us about it through postre.radaiglesiaslab@gmail.com
     <br>
     <br>
     
-    <h2 id="RefGenome"> <b>Reference genome - GRCh37/hg19</b> </h2>
-      The reference genome currently handled by POSTRE is GRCh37/hg19. Accordingly, all genomic coordinates provided must be in this reference genome. Please, visit any of the following websites to convert your coordinates to hg19 if you need it:
-      <a href= "http://genome.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">UCSC LiftOver</a>, 
-      <a href= "https://www.ensembl.org/Homo_sapiens/Tools/AssemblyConverter?db=core" target="_blank">ENSEMBL Assembly Converter</a>, 
-      <a href= "https://liftover.broadinstitute.org/" target="_blank">Broad Institute LiftOver</a>
+    <h2 id="RefGenome"> <b>Reference genomes - hg19 and hg38</b> </h2>
+      POSTRE supports GRCh37/hg19 and GRCh38/hg38 reference genomes. hg38 is selected by default in the graphical interface. When using POSTRE as an R function, specify the reference genome explicitly with <code>refGenome = "hg19"</code> or <code>refGenome = "hg38"</code>.
     <br>
     <br>
     

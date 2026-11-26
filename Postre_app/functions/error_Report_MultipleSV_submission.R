@@ -3,6 +3,17 @@
 ###################################
 error_Report_multiSVsubm<-function(multiple_patientResults){
   ##Probably be more specific in the future about the error & hence generate +specific error report
+  diagnostic <- ""
+  ##postre_public_error_message() se define en error_Report.R, que metaFunctionLoad.R carga antes que este script.
+  public_message <- postre_public_error_message(
+    multiple_patientResults$errorMessage
+  )
+  if (nzchar(public_message)) {
+    diagnostic <- paste0(
+      "<p style='font-size:18px'><b>Diagnostic:</b> ",
+      public_message, "</p>"
+    )
+  }
   
   ##Is the wrapper class for the main results, in case we want to hide show everything
   
@@ -14,6 +25,7 @@ error_Report_multiSVsubm<-function(multiple_patientResults){
   <p style='font-size:25px' align='justify'> <b>Please, check that you submitted the file in the correct format.</b> Postre requires a txt file with tabulation separated values.
   Visit the User Guide if you have any doubt or check the youtube video where it is explained how to submit Multiple SVs.</p>
   ",
+  diagnostic,
   ' <br><br>
     <div class ="videotutorialExplPreviousPat"> 
       <p align="center">

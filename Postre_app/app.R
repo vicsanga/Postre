@@ -19,37 +19,57 @@ library(diagram)##For curve arrows representation
 
 
 ###########################################################
-###Setwd in the folder where all the app info is hosted
-# setwd("~/Dropbox/Cantabria/PhD_Project/ScriptsPhd/ScriptsParaUsoLocal/Postre/Postre_app")
+###Setwd in the folder where all the app info is hosted (for local test usage)
+# setwd("PathTo/Postre/Postre_app")
 
 ####################################
 ###Let's load required Functions
 ####################################
 source("scripts_To_Load_Data/metaFunctionLoad.R")
 
-##Required object for Single Prediction
-##Loading multidata object, to avoid multiple reloading
-load("data/MultiDataList.RData")
-
-####################################################################################################
-##Patients tables for User Easy Submission. Maybe only loading when Submission of this kind done
-##Also if database huge it may crash the app, so maybe for the future, load only specific patients
-##Or add metadata to the value line so no need to load anything, but... in this case html will increase accordingly
-##Maybe having 1 file per patient and reading specific file. That will remove data loaded to memory.
-##But for now, managable with loading data frames
-####################################################################################################
-load("data/patientTables/usrGuide_SingleSubmTable.RData")
-
-##Loading allPatients Used for the explorePreviousPatient section
-load("data/patientTables/AllPatientsInfo.RData")
+## Only build-independent resources are retained for the life of the app.
+## Gene annotation, centromeres and phenotype coordinate tracks are loaded for the
+## selected build when a submission starts.
+CommonDataList <- load_common_data()
 
 ##Scores For Considering Relevant result
 ##minRequired scores for heatmap coloring and geneReport generation
 minScore<-0.8
 highScore<-0.9
 
+## Al reiniciar POSTRE, pueden quedar imágenes de sesiones anteriores con menos
+## de una hora de antigüedad. La nueva sesión no conoce sus job IDs, por lo que
+## su limpieza al hacer Submit no las borra. Se eliminarán cuando superen una
+## hora y se ejecute el barrido: al arrancar o hacer Submit.
+##Todo sea dicho durante una sesion cuando un mismo usuario hace submits las imagenes de submits previos ligados a esa sesion se van eliminado
+tryCatch({
+  deleteImages_Previous_Analyses()
+},error = function(err){
+  message("POSTRE image cleanup skipped: ", conditionMessage(err))
+})
+
+## Remove tables left by a previous app process. Active sessions are cleaned separately.
+deleteGeneratedTables()
+
+##Warm-up with the default example at process startup.
+##If needed, it can be disabled with POSTRE_WARMUP=false.
+postre_warmup(CommonDataList = CommonDataList,
+              minScore = minScore,
+              highScore = highScore)
+
 ###Meter como variables, todos los valores que  estan estaticos en el menu
 relevantChr<-c(paste("chr",1:22,sep = ""), "chrX")##chrY excluded not all data available for chrY
+
+includeHTML_silent<-function(path){
+  suppressWarnings(includeHTML(path))
+}
+
+postre_web_mode <- tolower(Sys.getenv("POSTRE_WEB_MODE", "false")) %in% c("true", "1", "yes") ||
+  file.exists(".postre_web_mode")
+
+## Human inactivity timeout used by the browser when POSTRE runs inside ShinyProxy.
+## The JavaScript integration is disabled automatically when there is no ShinyProxy parent.
+postre_idle_timeout_ms <- 15 * 60 * 1000 # 15 min of inactivity will terminate the session
 
 #To avoid navbar collapse in smaller screens
 # https://stackoverflow.com/questions/21738417/bootstrap-remove-responsive-from-navbar
@@ -59,10 +79,96 @@ ui <-function(req){
   
   return(div(
     class="container",
+
+    tags$head(
+      tags$meta(
+        name = "postre-idle-timeout-ms",
+        content = format(postre_idle_timeout_ms, scientific = FALSE, trim = TRUE)
+      ),
+      tags$script(src = "postre-idle-timeout.js"),
+      tags$style(HTML("
+        .postre-loading-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 99999;
+          background: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          font-family: Arial, sans-serif;
+          color: #1D3354;
+        }
+
+        .postre-loading-content {
+          max-width: 520px;
+          padding: 28px 34px;
+        }
+
+        .postre-loading-title {
+          font-size: 28px;
+          font-weight: 600;
+          margin-bottom: 10px;
+        }
+
+        .postre-loading-text {
+          font-size: 16px;
+          line-height: 1.45;
+          color: #333333;
+        }
+
+        .postre-loading-spinner {
+          width: 36px;
+          height: 36px;
+          margin: 20px auto 0 auto;
+          border: 4px solid #d9f2f3;
+          border-top: 4px solid #1D3354;
+          border-radius: 50%;
+          animation: postre-loading-spin 1s linear infinite;
+        }
+
+        @keyframes postre-loading-spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      ")),
+      tags$script(HTML("
+        function hidePostreLoadingOverlay() {
+          var el = document.querySelector('.postre-loading-overlay');
+          if (el) {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 250ms ease';
+            setTimeout(function() {
+              el.style.display = 'none';
+            }, 250);
+          }
+        }
+
+        window.addEventListener('load', function() {
+          setTimeout(hidePostreLoadingOverlay, 500);
+        });
+
+        setTimeout(hidePostreLoadingOverlay, 12000);
+      "))
+    ),
+
+    tags$div(
+      class = "postre-loading-overlay",
+      tags$div(
+        class = "postre-loading-content",
+        tags$div(class = "postre-loading-title", "Loading POSTRE"),
+        tags$div(
+          class = "postre-loading-text",
+          "Preparing the interface. This may take a few seconds."
+        ),
+        tags$div(class = "postre-loading-spinner")
+      )
+    ),
+
     div(class="titleBrowser",
         titlePanel(title="POSTRE: Prediction Of STRuctural variant Effects")
     ),
-    includeHTML("html_scripts/MainInterfaceStyling.html"),
+    includeHTML_silent("html_scripts/MainInterfaceStyling.html"),
     
     ######################
     ## Here go the plots
@@ -75,7 +181,7 @@ ui <-function(req){
                             value = "SingleSubmissionTab",
                             icon=icon("dna"),
                             div(class="patientInputPanel",
-                                includeHTML("html_scripts/Single_SV_Submission_Interface.html"),
+                                includeHTML_silent("html_scripts/Single_SV_Submission_Interface.html"),
                                 ######################
                                 ## Patient Input Panel
                                 ######################
@@ -96,14 +202,7 @@ ui <-function(req){
                                                 ##Patient Phenotype
                                                 wellPanel(           
                                                   checkboxGroupInput(inputId = "phenoPatient", label = "Phenotype",
-                                                                     c("Cardiovascular" = "cardiovascular",
-                                                                       "Head & Neck" = "head_neck",
-                                                                       "Limbs" = "limbs",
-                                                                       "Neurodevelopmental" = "neurodevelopmental",
-                                                                       "Vision-Eye" = "vision_eye",
-                                                                       "Liver - Biliary System" = "liver_biliary_system",
-                                                                       "Pituitary" = "pituitary"
-                                                                       ),
+                                                                     get_supported_phenotype_choices("hg38"),
                                                                      selected = "head_neck",
                                                                      inline = TRUE)
                                                 )
@@ -118,8 +217,8 @@ ui <-function(req){
                                                               selected="chr6"),
                                                   
                                                   textInput(inputId = "bp1_coord",
-                                                            label = "Breakpoint 1 coordinates in hg19 (coord1,coord2 if interval)",
-                                                            value = "10355280")
+                                                            label = "Breakpoint 1 coordinates",
+                                                            value = "10355047")
                                                 )),
                                             
                                             div(class="inp4",
@@ -131,26 +230,19 @@ ui <-function(req){
                                                               selected = "chr6"),
                                                   
                                                   textInput(inputId = "bp2_coord",
-                                                            label = "Breakpoint 2 coordinates in hg19 (coord1,coord2 if interval)",
-                                                            value = "99103873")
+                                                            label = "Breakpoint 2 coordinates",
+                                                            value = "98655997")
                                                 )),
                                             ##Specifying reference Genome
                                             div(class="inp5",
-                                                # wellPanel(selectInput(inputId = "refGenome_SingleSV_Subm", label = "Reference Genome",
-                                                #                       choices = c("hg19","hg38"),
-                                                #                       selected = "hg19"))
-                                                
                                                 wellPanel(
-                                                  div(class="textRefGenome",
-                                                      HTML('<h4><b>NOTE: Reference Genome Coordinates required in GRCh37/hg19</b></h4>'),
-                                                      HTML('<p style="font-size:15px;">Please, visit any of the following websites to convert your coordinates to hg19 if you need it:
-                                                         <a href= "http://genome.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">UCSC LiftOver</a>,
-                                                         <a href= "https://www.ensembl.org/Homo_sapiens/Tools/AssemblyConverter?db=core" target="_blank">ENSEMBL Assembly Converter</a>,
-                                                         <a href= "https://liftover.broadinstitute.org/" target="_blank">Broad Institute LiftOver</a>
-                                                         </p>')
+                                                  selectInput(
+                                                    inputId = "refGenome_SingleSV_Subm",
+                                                    label = HTML('Reference genome <sup style="color: #d00; font-size: .85em; font-weight: bold;">NEW</sup>'),
+                                                    choices = names(genome_builds),
+                                                    selected = "hg38"
                                                   )
                                                 )
-                                                # ,
                                             ),
                                             
                                             #################################
@@ -211,6 +303,7 @@ ui <-function(req){
 <div class="TADSubmission">
   <div class="form-group shiny-input-container">
     <label class="control-label" id="TADsInfo_single-label" for="TADsInfo_single">Upload TAD map</label>
+    <p>To learn more about the default TAD maps for each cell type/tissue, see <a href="Supplementary_Data_1.html" target="_blank">Cell Types and Genomic data considered per Phenotype and Reference Genome</a>.</p>
     <div class="input-group">
       <label class="input-group-btn input-group-prepend">
         <span class="btn btn-default btn-file">
@@ -299,15 +392,42 @@ for (i = 0; i < coll.length; i++) {
                             div(class="heatmapPage",
                                 tableOutput(outputId = "masterSummary_result_explorePreviousPatient_SingleSubmission")
                             ),
+                            if (!postre_web_mode) {
+                              div(class="heatmapPage",
+                                  tableOutput(outputId = "masterSummary_result_MultipleSVSubmission_SingleSubmission")
+                              )
+                            },
+
                             div(class="heatmapPage",
-                                tableOutput(outputId = "masterSummary_result_MultipleSVSubmission_SingleSubmission")
+                                uiOutput(outputId = "lazyReport_result")
                             )
                    ),
+                   if (postre_web_mode) {
+                     tabPanel(title = "Multiple SV Submission",
+                              value = "multiple_Submission",
+                              icon=icon("dna"),
+                              div(style = "max-width: 850px; margin: 70px auto; padding: 0 24px; font-size: 18px; line-height: 1.6;",
+                                  p("To keep the online version of POSTRE responsive for Single SV submissions and reduce the risk of overloading the server, the Multiple SV Submission Mode has been disabled."),
+                                  p(
+                                    tags$b("If you would like to analyse multiple SVs at once"),
+                                    ", for example hundreds or thousands of SVs, please ",
+                                    tags$b("install POSTRE locally on your computer"),
+                                    ". Installation instructions are available on ",
+                                      tags$a(
+                                       href = "https://github.com/vicsanga/Postre",
+                                      target = "_blank",
+                                      "POSTRE GitHub page"
+                                      ),
+                                      "."
+                                    )
+                              )
+                     )
+                   } else {
                    tabPanel(title = "Multiple SV Submission",
                             value = "multiple_Submission",
                             icon=icon("dna"),
                             div(class="patientInputPanel",
-                                includeHTML("html_scripts/Multiple_SV_Submission_Interface.html"),
+                                includeHTML_silent("html_scripts/Multiple_SV_Submission_Interface.html"),
                                 ######################
                                 ## Multiple SV Input Panel
                                 ######################
@@ -324,6 +444,18 @@ for (i = 0; i < coll.length; i++) {
                                                   multiple = FALSE,
                                                   accept = "*"
                                                 ))
+                                            ),
+
+                                            ##Specifying reference Genome
+                                            div(class="multipleSVRefGenome",
+                                                wellPanel(
+                                                  selectInput(
+                                                    inputId = "refGenome_MultiSV_Subm",
+                                                    label = HTML('Reference genome <sup style="color: #d00; font-size: .85em; font-weight: bold;">NEW</sup>'),
+                                                    choices = names(genome_builds),
+                                                    selected = "hg38"
+                                                  )
+                                                )
                                             ),
                                             
                                             #################################
@@ -384,6 +516,7 @@ for (i = 0; i < coll.length; i++) {
 <div class="TADSubmission">
   <div class="form-group shiny-input-container">
     <label class="control-label" id="TADsInfo_multiple-label" for="TADsInfo_multiple">Upload TAD map</label>
+    <p>To learn more about the default TAD maps for each cell type/tissue, see <a href="Supplementary_Data_1.html" target="_blank">Cell Types and Genomic data considered per Phenotype and Reference Genome</a>.</p>
     <div class="input-group">
       <label class="input-group-btn input-group-prepend">
         <span class="btn btn-default btn-file">
@@ -439,24 +572,6 @@ for (i = 0; i < coll.length; i++) {
                                                 )
                           
                                             ),
-                                            ##Specifying reference Genome
-                                            div(class="multipleSVRefGenome",
-                                                
-                                                # wellPanel(selectInput(inputId = "refGenome_MultiSV_Subm", label = "Reference Genome",
-                                                #                       choices = c("hg19","hg38"),
-                                                #                       selected = "hg19"))
-                                                
-                                                wellPanel(
-                                                  div(class="textRefGenome",
-                                                      HTML('<h4><b>NOTE: Reference Genome Coordinates required in GRCh37/hg19</b></h4>'),
-                                                      HTML('<p style="font-size:15px;">Please, visit any of the following websites to convert your coordinates to hg19 if you need it:
-                                                         <a href= "http://genome.ucsc.edu/cgi-bin/hgLiftOver" target="_blank">UCSC LiftOver</a>,
-                                                         <a href= "https://www.ensembl.org/Homo_sapiens/Tools/AssemblyConverter?db=core" target="_blank">ENSEMBL Assembly Converter</a>,
-                                                         <a href= "https://liftover.broadinstitute.org/" target="_blank">Broad Institute LiftOver</a>
-                                                         </p>')
-                                                  )
-                                                )
-                                            ),
                                             div(class="submission",
                                                 id="multipleSubm",
                                                 ##Send request
@@ -472,28 +587,39 @@ for (i = 0; i < coll.length; i++) {
                                     
                                 )
                             )
-                   ),
+                   )
+                   },
                    
-                   tabPanel(title = "Multiple SV Results",
-                            value = "multiple_overview",
-                            icon=icon("poll"),
-                            ##Same format that for Explore Previous Patients Section
-                            div(class="previousPatientsPage",
-                                tableOutput(outputId = "master_multipleStats")
-                            )
-                   ),
+                   if (postre_web_mode) {
+                     tabPanel(title = "Multiple SV Results",
+                              value = "multiple_overview",
+                              icon=icon("poll"),
+                              div(class="previousPatientsPage",
+                                  tableOutput(outputId = "master_multipleStats")
+                              )
+                     )
+                   } else {
+                     tabPanel(title = "Multiple SV Results",
+                              value = "multiple_overview",
+                              icon=icon("poll"),
+                              ##Same format that for Explore Previous Patients Section
+                              div(class="previousPatientsPage",
+                                  tableOutput(outputId = "master_multipleStats")
+                              )
+                     )
+                   },
                    
                    tabPanel(title = "Explore Previous SVs",
                             icon=icon("search"),
                             div(class="previousPatientsPage",
-                                includeHTML("html_scripts/ExplorePreviousPatients.html")
+                                includeHTML_silent("html_scripts/ExplorePreviousPatients.html")
                             )
                    ),
                    tabPanel(title = "User Guide",
                             value = "userGuide",
                             icon=icon("info-circle"),
                             div(class="userGuidePage",
-                                includeHTML("html_scripts/UserGuide_page.html")
+                                includeHTML_silent("html_scripts/UserGuide_page.html")
                             )
                    )
         )
@@ -502,27 +628,26 @@ for (i = 0; i < coll.length; i++) {
     ##Creating App Footer
     #####################
     ##On the included script, adjust also CSS elements styling
-    includeHTML("html_scripts/FooterWebPage.html"),
+    includeHTML_silent("html_scripts/FooterWebPage.html"),
     ## Load some javascript shiny functionalities
     useShinyjs()
   ))
 }
 
 server <- function(input, output, session){
+  sessionTables <- new.env(parent = emptyenv())
+  sessionTables$suffix <- NULL
+  sessionImages <- new.env(parent = emptyenv())
+  sessionImages$jobIds <- character()
+  sessionImages$activeSource <- NULL
+
+  session$onSessionEnded(function(){
+    if(!is.null(sessionTables$suffix)){
+      deleteGeneratedTables(sessionTables$suffix)
+    }
+    deleteImages_ForJobs(sessionImages$jobIds)
+  })
   
-  ##Defining phenotypes currently accepted by POSTRE, 
-  ##Variable used in downstream computations
-  ##When doing multiple patient and pheno analysis, considered pheno
-  ##If not here,  not do prediction
-  #NOTE: Do not use - on pheno internally used names, only _
-  consideredPheno<-c("head_neck",
-                     "cardiovascular",
-                     "limbs",
-                     "neurodevelopmental",
-                     "vision_eye",
-                     "liver_biliary_system",
-                     "pituitary"
-                     )##As more phenos considered they will appear here
   ####################################################
   ##Defining initial behaviour when clicking buttons
   ####################################################
@@ -583,11 +708,118 @@ server <- function(input, output, session){
   # rv_userGuide <- reactiveValues(data = NULL) 
   # rv_explorePreviousPat <- reactiveValues(data = NULL) 
   rv_multiSVresults <- reactiveValues(data = NULL) ##This will capture the one of the last multiSVsubmission test this
+  rv_lazyReport <- reactiveValues(cache = list(),
+                                  currentHtml = NULL,
+                                  currentKey = NULL) ##Session-specific lazy report cache
+
+  reset_lazyReport_cache<-function(){
+    rv_lazyReport$cache<-list()
+    rv_lazyReport$currentHtml<-NULL
+    rv_lazyReport$currentKey<-NULL
+
+    runjs("
+      var lazyReport = document.getElementById('lazyReport_result');
+      if (lazyReport) {
+        lazyReport.innerHTML = '';
+      }
+    ")
+  }
+
+  start_new_submission<-function(reportSource){
+    deleteImages_ForJobs(sessionImages$jobIds)
+    sessionImages$jobIds<-character()
+    sessionImages$activeSource<-reportSource
+    reset_lazyReport_cache()
+
+    tryCatch({
+      deleteImages_Previous_Analyses()
+    },error = function(err){
+      message("POSTRE image cleanup skipped: ", conditionMessage(err))
+    })
+  }
+
+  # Los fenotipos y las coordenadas se actualizan al seleccionar otro build.
+  observeEvent(input$refGenome_SingleSV_Subm, {
+    refGenome <- input$refGenome_SingleSV_Subm
+    choices <- get_supported_phenotype_choices(refGenome)
+
+    ##Las proximas 3 lineas Sirven para decidir qué fenotipo queda seleccionado después de cambiar el build:
+    #Conserva los fenotipos seleccionados actualmente que también estén disponibles en el nuevo build.
+    selected <- intersect(input$phenoPatient, unname(choices))
+    # Y Si ninguno está disponible, selecciona automáticamente el primer fenotipo permitido.
+    if (length(selected) == 0L) selected <- unname(choices)[1]
+    updateCheckboxGroupInput(session, "phenoPatient", choices = choices,
+                             selected = selected, inline = TRUE)
+
+    # Vaciar solo las coordenadas de ejemplo, conservando las introducidas por el usuario.
+    # Es decir, si NO se han modificado las coord de ejemplo al cambiar refGenome se borran, pero si se han modificado se quedan las nuevas
+    if (identical(input$bp1_coord, "10355047")) {
+      updateTextInput(session, "bp1_coord", value = "")
+    }
+    if (identical(input$bp2_coord, "98655997")) {
+      updateTextInput(session, "bp2_coord", value = "")
+    }
+  }, ignoreInit = TRUE)
+
+  scroll_to_lazyReport<-function(){
+    session$onFlushed(function(){
+      runjs("
+        setTimeout(function() {
+          var target = document.querySelector('#lazyReport_result .reportSection') ||
+                       document.getElementById('lazyReport_result');
+          if (target) {
+            target.scrollIntoView({block: 'start'});
+          }
+        }, 50);
+      ")
+    }, once = TRUE)
+  }
+
+  get_lazyReport_patientResults<-function(lazyReportSource, phenotype){
+    ##Recover the current submitted result. We never rebuild reports from current inputs,
+    ##because the user may have changed the form after Submit.
+    patientResults_Master<-NULL
+
+    if(lazyReportSource == "single_manual"){
+      patientResults_Master<-tryCatch(patientResults(), error = function(err){NULL})
+    }else if(lazyReportSource == "user_guide"){
+      patientResults_Master<-tryCatch(patientResults_2(), error = function(err){NULL})
+    }else if(lazyReportSource == "explore_previous"){
+      patientResults_Master<-tryCatch(patientResults_3(), error = function(err){NULL})
+    }else if(lazyReportSource == "multiple_single"){
+      patientResults_Master<-tryCatch(patientResults_4(), error = function(err){NULL})
+    }else{
+      return(NULL)
+    }
+
+    if(is.null(patientResults_Master)){
+      return(NULL)
+    }
+
+    ##Merged multi-phenotype results keep each phenotype result as a named list entry.
+    if(phenotype %in% names(patientResults_Master)){
+      if(is.list(patientResults_Master[[phenotype]]) &&
+         is.null(patientResults_Master[[phenotype]]$patientInfo) == FALSE){
+        return(patientResults_Master[[phenotype]])
+      }
+    }
+
+    ##Single-phenotype results are returned directly.
+    if(is.null(patientResults_Master$patientInfo) == FALSE){
+      if(patientResults_Master$patientInfo$Phenotype == phenotype){
+        return(patientResults_Master)
+      }
+    }
+
+    return(NULL)
+  }
   
   ######################################################################
   ######################################################################
   
   observeEvent(eventExpr = input$click, {
+    start_new_submission("single_manual")
+
     updateTabsetPanel(session, 
                       inputId = "inTabset",
                       selected = "overview")
@@ -608,6 +840,7 @@ server <- function(input, output, session){
   
   
   observeEvent(eventExpr = input$click_SingleSubmissionUserGuide, {
+    start_new_submission("user_guide")
     
     updateTabsetPanel(session, 
                       inputId = "inTabset",
@@ -626,6 +859,9 @@ server <- function(input, output, session){
   })
   
   observeEvent(eventExpr = input$clickMultiple, {
+    req(!postre_web_mode)
+    start_new_submission(NULL)
+
     updateTabsetPanel(session, 
                       inputId = "inTabset",
                       selected = "multiple_overview")
@@ -643,6 +879,7 @@ server <- function(input, output, session){
   })
   
   observeEvent(eventExpr = input$click_AggregatedRes_ExplorePreviousPat, {
+    start_new_submission("explore_previous")
     
     updateTabsetPanel(session, 
                       inputId = "inTabset",
@@ -661,6 +898,9 @@ server <- function(input, output, session){
   })
   
   observeEvent(eventExpr = input$click_AggregatedRes_MultipleSVSubmission, {
+    req(!postre_web_mode)
+
+    start_new_submission("multiple_single")
     
     updateTabsetPanel(session, 
                       inputId = "inTabset",
@@ -714,15 +954,15 @@ server <- function(input, output, session){
   #######################################################
   ## Computing prediction for Single Condition Submission
   #######################################################
-  
+
   patientResults<-eventReactive(input$click, {
     ###Adding-Initializing waiter
     show_modal_spinner(text = HTML("Running Prediction <br>
                                    Please be patient"),
                        color="#0066ff")
     
-    ##remove images generated in previous analyses, if there are
-    deleteImages_Previous_Analyses()
+    ##Lazy reports generate images on demand. Do not delete the shared image folder here,
+    ##otherwise one session could remove another user's report images.
     
     ##Creating Input Data Frame, to carry on prediction
     patientDataCols<-c("chr_Break1","coord_Break1","chr_Break2",
@@ -755,9 +995,8 @@ server <- function(input, output, session){
     ##Adding whether CellTypeAgnostic Prediction is included or NOT
     patientData$includeCellTypeAgnosticPred<-as.character(input$cellTypeAgnostic_singleSubm)
     
-    ##Dealing with referenceGenome
-    # patientData$refGenome<-as.character(input$refGenome_SingleSV_Subm)
-    patientData$refGenome<-"hg19"
+    ##Build selected explicitly by the user. Coordinates are never lifted over at runtime.
+    patientData$refGenome<-input$refGenome_SingleSV_Subm
     
     ##Default option for ownTAD, will be changed if user uploads a TAD map
     patientData$userTADmap<-"no"##Default option, used for UCSC warning, upload TAD coord
@@ -772,6 +1011,7 @@ server <- function(input, output, session){
     
     
     userTadProcessed<-FALSE ##To track if own TAD has to be processed and doing it only once
+    PredictionData<-NULL ##Loaded once for this submit and released with the reactive execution
     for(patientPhenotype in input$phenoPatient){
       
       patientResults_singlePhenoPrediction<-list()
@@ -785,18 +1025,15 @@ server <- function(input, output, session){
       #When want to see error mssg uncomment the following line
       #patientResults<-masterWrapperSinglePrediction(patientInfo = patientInfo , minScore = minScore, highScore = highScore)
       patientResults_singlePhenoPrediction<-tryCatch({
+        assert_supported_phenotypes(patientData$refGenome, patientPhenotype)
+        if(is.null(PredictionData)){
+          PredictionData<-load_prediction_data(CommonDataList, patientData$refGenome)
+        }
         
-        ##########################################################################################
-        ##Liftovering patient Coordinates if necessary, it will only be done once per patient
-        # if(patientData$refGenome!="hg19"){
-        #   patientData<-processing_GenomicCoordinates(patientInfo = patientData)
-        #   patientData$refGenome<-"hg19" ##To inform that coordinates have been changed to hg19 and are those
-        # }
-        
+        ## Coordinates remain in the selected build; no runtime liftOver is performed.
         ##Check if user has selected its own TAD map for the analysis
         ##When TRUE is because NO TAD map selected
         ##For between TAD map generation the reference genome is taken into consideration for chr sizes
-        ##So doing this after coordinates liftover
         
         if(is.null(rv_singleSVsubm$data) == FALSE){
           ##So, user selected TAD map
@@ -815,8 +1052,11 @@ server <- function(input, output, session){
                                   sep="\t",
                                   stringsAsFactors = FALSE)
             
-            colnames(userTADmap)<-c("chr","start","end") ##For internal usage, patientID, for frontEnd SV_ID. To clearly show that a patient can carry multiple SVs
-            
+            if(ncol(userTADmap) < 3L){
+              stop("The uploaded TAD map must contain at least three columns: chr, start and end.")
+            }
+            userTADmap<-userTADmap[, 1:3, drop=FALSE]
+            colnames(userTADmap)<-c("chr","start","end")
             ##Filter for chromosomes of interest
             patientBreakpoints<-unique(c(patientData$chr_Break1, patientData$chr_Break2))
             
@@ -824,11 +1064,18 @@ server <- function(input, output, session){
             ##If it is Translocation will be 2 but if it is INV DEL DUP, it will only be one
             ##Thus to speed computations, skiping info of non required chromosomes
             
-            userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,]
+            userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,,drop=FALSE]
+            if(nrow(userTADmap) == 0L){
+              stop("The uploaded TAD map has no domains on the chromosomes affected by this SV.")
+            }
             
             
             ##Getting between TAD map
-            userBetweenTADmap<-getBetweenTADmap(TADmap=userTADmap)
+            userBetweenTADmap<-getBetweenTADmap(
+              TADmap=userTADmap,
+              chromosomeSizes=PredictionData$chromosomeSizes,
+              refGenome=patientData$refGenome
+            )
           
             ##Capturing processed information  
             user_tadMapInfo$TAD_map<-userTADmap
@@ -849,10 +1096,12 @@ server <- function(input, output, session){
         patientResults_singlePhenoPrediction<-masterWrapperSinglePrediction(patientInfo = patientData , minScore = minScore, 
                                                                             highScore = highScore, runMode = runMode_single,
                                                                             user_tadMapInfo = user_tadMapInfo,
-                                                                            MultiDataList = MultiDataList)
+                                                                            PredictionData = PredictionData,
+                                                                            lazyReportSource = "single_manual")
         ##If there was no error patientResults_singlePhenoPrediction$Status == "OK" or "OK, but NO genes associated with SV"
       },error = function(err){
         patientResults_singlePhenoPrediction$Status<-"ERROR"
+        patientResults_singlePhenoPrediction$errorMessage<-conditionMessage(err)
         return(patientResults_singlePhenoPrediction)
         
       })
@@ -881,7 +1130,8 @@ server <- function(input, output, session){
     }
     
     ###Merge results from the different phenotypes to create the master Output HTML
-    patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = input$phenoPatient, allPostreAvailablePheno = consideredPheno)
+    patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = input$phenoPatient, allPostreAvailablePheno = get_supported_phenotypes(patientData$refGenome))
+    patientResults$refGenome<-patientData$refGenome
  
     ##Stoping waiter
     remove_modal_spinner()
@@ -896,9 +1146,10 @@ server <- function(input, output, session){
                                    Please be patient"),
                        color="#0066ff")
     
-    ##remove images generated in previous analyses, if there are
-    deleteImages_Previous_Analyses()
+    ##Lazy reports generate images on demand. Do not delete the shared image folder here,
+    ##otherwise one session could remove another user's report images.
     
+    load("data/builds/hg19/examples/usrGuide_SingleSubmTable.RData")
     targetPatient<-input$singlePatientId
     filt_positive<-subset(usrGuide_SingleSubmTable, patientID == targetPatient)
     filt_positive$refGenome<-"hg19"
@@ -939,14 +1190,17 @@ server <- function(input, output, session){
     #patientResults<-masterWrapperSinglePrediction(patientInfo = patientInfo , minScore = minScore, highScore = highScore)
     patientResults<-tryCatch({
       ##If there is an error the following instruction will not be terminated
+      PredictionData<-load_prediction_data(CommonDataList, patientInfo$refGenome)
       
       patientResults<-masterWrapperSinglePrediction(patientInfo = patientInfo , minScore = minScore,
                                                     highScore = highScore, runMode = runMode_single,
                                                     user_tadMapInfo = user_tadMapInfo,
-                                                    MultiDataList = MultiDataList)
+                                                    PredictionData = PredictionData,
+                                                    lazyReportSource = "user_guide")
       ##If there was no error patientResults$Status == "OK" or "OK, but NO genes associated with SV"
     },error = function(err){
       patientResults$Status<-"ERROR"
+      patientResults$errorMessage<-conditionMessage(err)
       return(patientResults)
       
     })
@@ -988,8 +1242,8 @@ server <- function(input, output, session){
                                    Please be patient"),
                        color="#0066ff")
     
-    ##remove images generated in previous analyses, if there are
-    deleteImages_Previous_Analyses()
+    ##Lazy reports generate images on demand. Do not delete the shared image folder here,
+    ##otherwise one session could remove another user's report images.
     
     ###############################
     ## Computing Prediction
@@ -1002,6 +1256,7 @@ server <- function(input, output, session){
     ##We have error handling at two levels, the intial one, or inside the patient, for a specific phenotype (second level error)
     patientResults<-tryCatch({
       ##If there is an error the following instruction will not be terminated
+      load("data/builds/hg19/examples/AllPatientsInfo.RData")
       
       ##Preparing input
       ##Handling SVID
@@ -1038,12 +1293,13 @@ server <- function(input, output, session){
       
       ##Iterating over each phenotype
       patientAllPheno<-unlist(strsplit(x = patientInfo$Phenotype, split = ",", fixed = TRUE))
+      PredictionData<-load_prediction_data(CommonDataList, patientInfo$refGenome)
       
       for(patientPhenotype in patientAllPheno){
         patientResults_singlePhenoPrediction<-list()
         
         ##Check that pheno among the ones currently accepted by POSTRE
-        if(patientPhenotype %in% consideredPheno){
+        if(patientPhenotype %in% get_supported_phenotypes(patientInfo$refGenome)){
           ##Do prediction
           ##Assigning invidivual phenotype
           patientInfo$Phenotype<-patientPhenotype
@@ -1054,10 +1310,12 @@ server <- function(input, output, session){
             patientResults_singlePhenoPrediction<-masterWrapperSinglePrediction(patientInfo = patientInfo , minScore = minScore, 
                                                                                 highScore = highScore, runMode = patientInfo$runMode,
                                                                                 user_tadMapInfo = user_tadMapInfo,
-                                                                                MultiDataList = MultiDataList)
+                                                                                PredictionData = PredictionData,
+                                                                                lazyReportSource = "explore_previous")
             ##If there was no error patientResults_singlePhenoPrediction$Status == "OK" or "OK, but NO genes associated with SV"
           },error = function(err){
             patientResults_singlePhenoPrediction$Status<-"ERROR"
+            patientResults_singlePhenoPrediction$errorMessage<-conditionMessage(err)
             return(patientResults_singlePhenoPrediction)
             
           })
@@ -1087,10 +1345,11 @@ server <- function(input, output, session){
       }
       
       ###Merge results from the different phenotypes to create the master Output HTML
-      patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = patientAllPheno, allPostreAvailablePheno = consideredPheno)
+      patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = patientAllPheno, allPostreAvailablePheno = get_supported_phenotypes(patientInfo$refGenome))
       
     },error = function(err){
       patientResults$Status<-"ERROR"
+      patientResults$errorMessage<-conditionMessage(err)
       return(patientResults)
       
     })
@@ -1125,13 +1384,15 @@ server <- function(input, output, session){
   ## And to extract the defined configuration (the one in the multiple patients df)
   
   patientResults_4<-eventReactive(input$click_AggregatedRes_MultipleSVSubmission, {
+    req(!postre_web_mode)
+
     ###Adding-Initializing waiter
     show_modal_spinner(text = HTML("Running Prediction <br>
                                    Please be patient"),
                        color="#0066ff")
     
-    ##remove images generated in previous analyses, if there are
-    deleteImages_Previous_Analyses()
+    ##Lazy reports generate images on demand. Do not delete the shared image folder here,
+    ##otherwise one session could remove another user's report images.
     
     
     ###############################
@@ -1146,6 +1407,7 @@ server <- function(input, output, session){
     ##DF with all SV uploaded, retrieving from the previously created object when handling Multiple SV Submission
     multiSV_uploadedFile_AllPatientsInfo<-multiple_patientResults()$patientsInfo
     user_tadMapInfo<-multiple_patientResults()$user_tadMapInfo
+    resultRefGenome<-multiple_patientResults()$refGenome
     
     ##We have error handling at two levels, the intial one, or inside the patient, for a specific phenotype (second level error)
     patientResults<-tryCatch({
@@ -1171,20 +1433,21 @@ server <- function(input, output, session){
       ###
       ##Running configuration as runMode etc is already recorded on the patient Info from the multipleSV submission
       ## eg in patientInfo$runMode or patientInfo$genePhenoConsideration
-      ##Regarding refGenome ifit was necessary liftover, here the coordinates already liftovered
+      ##The stored batch row retains the reference genome selected at submission.
 
       ##Changing patientID by SV_ID for the html table output.
       colnames(patientInfo)[colnames(patientInfo)=="patientID"]<-"SV_ID"
       
       ##Iterating over each phenotype
       patientAllPheno<-unlist(strsplit(x = patientInfo$Phenotype, split = ",", fixed = TRUE))
+      PredictionData<-load_prediction_data(CommonDataList, patientInfo$refGenome)
       
       for(patientPhenotype in patientAllPheno){
         
         patientResults_singlePhenoPrediction<-list()
         
         ##Check that pheno among the ones currently accepted by POSTRE
-        if(patientPhenotype %in% consideredPheno){
+        if(patientPhenotype %in% get_supported_phenotypes(patientInfo$refGenome)){
           ##Do prediction
           ##Assigning invidivual phenotype
           patientInfo$Phenotype<-patientPhenotype
@@ -1196,10 +1459,12 @@ server <- function(input, output, session){
             patientResults_singlePhenoPrediction<-masterWrapperSinglePrediction(patientInfo = patientInfo , minScore = minScore,
                                                                                 highScore = highScore, runMode = patientInfo$runMode,
                                                                                 user_tadMapInfo = user_tadMapInfo,
-                                                                                MultiDataList = MultiDataList)
+                                                                                PredictionData = PredictionData,
+                                                                                lazyReportSource = "multiple_single")
             ##If there was no error patientResults_singlePhenoPrediction$Status == "OK" or "OK, but NO genes associated with SV"
           },error = function(err){
             patientResults_singlePhenoPrediction$Status<-"ERROR"
+            patientResults_singlePhenoPrediction$errorMessage<-conditionMessage(err)
             return(patientResults_singlePhenoPrediction)
             
           })
@@ -1228,10 +1493,11 @@ server <- function(input, output, session){
       }
       
       ###Merge results from the different phenotypes to create the master Output HTML
-      patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = patientAllPheno, allPostreAvailablePheno = consideredPheno)
+      patientResults<-mergingMultiPhenoPredictions(patientResults = patientResults, selectedPheno = patientAllPheno, allPostreAvailablePheno = get_supported_phenotypes(patientInfo$refGenome))
       
     },error = function(err){
       patientResults$Status<-"ERROR"
+      patientResults$errorMessage<-conditionMessage(err)
       return(patientResults)
       
     })
@@ -1254,12 +1520,116 @@ server <- function(input, output, session){
       patientResults<-noGenesFound_Report(patientResults = patientResults)
       
     }
+
+    patientResults$refGenome<-resultRefGenome
     
     ##Stoping waiter
     remove_modal_spinner()
     return(patientResults)
   })
   
+  ####################################################
+  ## Lazy generation of cell type-specific reports
+  ####################################################
+  observeEvent(input$lazy_report_click, {
+    lazyClick<-input$lazy_report_click
+
+  # Ignorar el clic si faltan datos necesarios para identificar el informe
+  # o si pertenece a una pantalla cuya predicción ya fue sustituida por un nuevo Submit en esta sesión.
+
+    if(is.null(lazyClick$reportUnit) ||
+       is.null(lazyClick$job_UniCode) ||
+       is.null(lazyClick$phenotype) ||
+       is.null(lazyClick$source) ||
+       !identical(lazyClick$source, sessionImages$activeSource)){
+      return(NULL)
+    }
+
+    targetPatientResults<-get_lazyReport_patientResults(lazyReportSource = lazyClick$source,
+                                                        phenotype = lazyClick$phenotype)
+
+    if(is.null(targetPatientResults)){
+      return(NULL)
+    }
+
+    ##Reject stale clicks from an old heatmap if the user has already submitted a new prediction.
+    if(is.null(targetPatientResults$job_UniCode) ||
+       targetPatientResults$job_UniCode != lazyClick$job_UniCode){
+      return(NULL)
+    }
+
+    if(is.null(targetPatientResults$genesConditions_ToReport) ||
+       !(lazyClick$reportUnit %in% targetPatientResults$genesConditions_ToReport)){
+      return(NULL)
+    }
+
+    ##Record ownership before plotting so partial images are also cleaned later.
+    ## Guardar en esta sesión el ID de la predicción cuyo informe se va a generar.
+    ## No se crea un ID nuevo: se añade el que ya contiene targetPatientResults.
+    ## unique() evita duplicarlo si se abren varios informes de la misma predicción.
+    ## La lista puede contener varios IDs si un envío produce resultados para
+    ## distintos fenotipos. Se registra antes de generar las imágenes para que
+    ## también puedan borrarse los archivos parciales si el informe falla.
+    sessionImages$jobIds<-unique(c(sessionImages$jobIds,
+                                   targetPatientResults$job_UniCode))
+
+    cacheKey<-paste(lazyClick$source,
+                    lazyClick$phenotype,
+                    lazyClick$job_UniCode,
+                    lazyClick$reportUnit,
+                    sep = "__")
+
+    cachedReports<-rv_lazyReport$cache
+    if(is.null(cachedReports[[cacheKey]]) == FALSE){
+      rv_lazyReport$currentHtml<-paste0(cachedReports[[cacheKey]],
+                                        "<!--",
+                                        lazyClick$nonce,
+                                        "-->")
+      rv_lazyReport$currentKey<-cacheKey
+      scroll_to_lazyReport()
+      return(NULL)
+    }
+
+    show_modal_spinner(text = HTML("Generating selected report <br>
+                                   Please be patient"),
+                       color="#0066ff")
+    on.exit(remove_modal_spinner(), add = TRUE)
+
+    lazyReport_html<-tryCatch({
+      ##Generate only the package of images required by the clicked report unit.
+      suppressWarnings(
+        graphicalSummary_generation(patientResults = targetPatientResults,
+                                    minPathogenicScore = minScore,
+                                    reportUnit_filter = lazyClick$reportUnit)
+      )
+
+      plots_regulatoryEnvironmentChanges(patientResults = targetPatientResults,
+                                         reportUnit_filter = lazyClick$reportUnit)
+
+      plots_geneSusceptibility(patientResults = targetPatientResults,
+                               reportUnit_filter = lazyClick$reportUnit)
+
+      build_lazyReport_html(patientResults = targetPatientResults,
+                            reportUnit = lazyClick$reportUnit,
+                            minRequiredScore = minScore)
+    },error = function(err){
+      paste("<div class='reportSection'>",
+            "<h2>Report generation error</h2>",
+            "<p>An internal error occurred during the selected report generation.</p>",
+            "</div>",
+            sep = "")
+    })
+
+    cachedReports[[cacheKey]]<-lazyReport_html
+    rv_lazyReport$cache<-cachedReports
+    rv_lazyReport$currentHtml<-paste0(lazyReport_html,
+                                      "<!--",
+                                      lazyClick$nonce,
+                                      "-->")
+    rv_lazyReport$currentKey<-cacheKey
+    scroll_to_lazyReport()
+  })
+
   ####################################################
   ## Managing, creating Output for Single Submission
   ####################################################
@@ -1270,42 +1640,59 @@ server <- function(input, output, session){
   #We put it the last so that it is the first thing seen upon output rendered
   
   ##they are linked to their respective table output$respectiveTable TO AVOID OVERWRITTING THE PLOT VARIABLE
-  
+
   #####################################################
   ##results coming from MAIN MENU, SINGLE SUBMISSION
   
-  output$masterSummary_result<-renderUI(
+  output$masterSummary_result<-renderUI({
+    req(patientResults())#evita renderizar la salida antes de que esté disponible
     HTML(patientResults()$heatmapSummary)
-    
-  )
+  })
   
   ##############################################################
   ##results coming from USER GUIDE, SINGLE SUBMISSION SECTION
   
-  output$masterSummary_result_usrGuide_SingleSubmission<-renderUI(
+  output$masterSummary_result_usrGuide_SingleSubmission<-renderUI({
+    req(patientResults_2())
     HTML(patientResults_2()$heatmapSummary)
-  )
+  })
   
   ##############################################################
   ##results coming from Explore Previous Patient single submission section
   
-  output$masterSummary_result_explorePreviousPatient_SingleSubmission<-renderUI(
+  output$masterSummary_result_explorePreviousPatient_SingleSubmission<-renderUI({
+    req(patientResults_3())
     HTML(patientResults_3()$heatmapSummary)
-    
-  )
+  })
   
   
   #########################################################################################
   ##results coming from Multiple SV Submission Window, from the single submission section
   
-  output$masterSummary_result_MultipleSVSubmission_SingleSubmission<-renderUI(
+  output$masterSummary_result_MultipleSVSubmission_SingleSubmission<-renderUI({
+    req(!postre_web_mode)
+    req(patientResults_4())
     HTML(patientResults_4()$heatmapSummary)
-  )
+  })
+
+  output$lazyReport_result<-renderUI({
+    if(is.null(rv_lazyReport$currentHtml)){
+      return(NULL)
+    }
+    HTML(rv_lazyReport$currentHtml)
+  })
   
   ############################################################
   ## Computing prediction for MULTIPLE SV Submission PAGE
   ############################################################
   multiple_patientResults<-eventReactive(input$clickMultiple, {
+    req(!postre_web_mode)
+    submittedRefGenome<-input$refGenome_MultiSV_Subm
+
+    if(!is.null(sessionTables$suffix)){
+      deleteGeneratedTables(sessionTables$suffix)
+      sessionTables$suffix <- NULL
+    }
     
     show_modal_spinner(text = HTML("Running Prediction <br>
                                    Please be patient"),
@@ -1317,12 +1704,25 @@ server <- function(input, output, session){
     #########################################################################################
     multiple_patientResults<-list()
     multiple_patientResults<-tryCatch({    
+      multipleTablesJob_UniCode<-paste0("_",
+                                        format(Sys.time(), "%Y%m%d%H%M%S"),
+                                        "_",
+                                        paste(sample(c(letters, LETTERS, 0:9),
+                                                     size = 8,
+                                                     replace = TRUE),
+                                              collapse = ""))
+      sessionTables$suffix <- multipleTablesJob_UniCode
+
       ##Retrieving dataframe for processing
       multiMetaData<-input$multipleFileInfo
       multiData<-read.delim(file = multiMetaData$datapath,
                             header = FALSE,
                             sep="\t",
                             stringsAsFactors = FALSE)
+
+      if(ncol(multiData) != 7L){
+        stop("Each row describing an SV must have exactly seven columns.", call. = FALSE)
+      }
       
       colnames(multiData)<-c("chr_Break1","coord_Break1","chr_Break2",
                              "coord_Break2","TypeSV","Phenotype","patientID") ##For internal usage, patientID, for frontEnd SV_ID. To clearly show that a patient can carry multiple SVs
@@ -1353,10 +1753,19 @@ server <- function(input, output, session){
       
       ##Adding Consideration on whether include CellTypeAgnostic prediction or not
       multiSV_uploadedFile_AllPatientsInfo$includeCellTypeAgnosticPred<-as.character(input$cellTypeAgnostic_multipleSubm)
+
+      ## Normaliza los nombres de los fenotipos introducidos por el usuario al formato interno de POSTRE.
+      multiSV_uploadedFile_AllPatientsInfo$Phenotype<-vapply(
+        as.character(multiSV_uploadedFile_AllPatientsInfo$Phenotype),
+        normalize_phenotype_field,
+        character(1)
+      )
       
-      ##Dealing with referenceGenome IF NOT HG19, LIFTOVER to it. We will do it on each patient screen
-      # multiSV_uploadedFile_AllPatientsInfo$refGenome<-as.character(input$refGenome_MultiSV_Subm)
-      multiSV_uploadedFile_AllPatientsInfo$refGenome<-"hg19"
+      ##A batch has one explicit build; POSTRE does not lift coordinates at runtime.
+      batchRefGenome<-submittedRefGenome
+      multiSV_uploadedFile_AllPatientsInfo$refGenome<-batchRefGenome
+
+      PredictionData<-load_prediction_data(CommonDataList, batchRefGenome)
       
       ##Default option for ownTAD, will be changed if user uploads a TAD map
       multiSV_uploadedFile_AllPatientsInfo$userTADmap<-"no"##Default option, used for UCSC warning, upload TAD coord
@@ -1404,7 +1813,7 @@ server <- function(input, output, session){
             print(pheno)
             
             ##If pheno among the ones considered in the app, run prediction
-            if(pheno %in% consideredPheno){
+            if(pheno %in% get_supported_phenotypes(batchRefGenome)){
               ############################
               ## Carrying prediction #####
               ############################
@@ -1414,20 +1823,9 @@ server <- function(input, output, session){
               
               patientResults<-tryCatch({
                 
-                ##If patient has the coordinates in refGenome different than hg19, the first time 
-                ##The tool enters here, that info will be modified
-                # if(patientInfo$refGenome!="hg19"){
-                #   patientInfo<-processing_GenomicCoordinates(patientInfo = patientInfo)
-                #   patientInfo$refGenome<-"hg19" ##To inform that coordinates have been changed to hg19 and are those
-                #   
-                #   ##Updating patientInfo with hg19 coordinates, so that it is clarified to which coordinates are converted
-                #   multiSV_uploadedFile_AllPatientsInfo[patient,]<-patientInfo
-                # }
-                
                 ##Check if user has selected its own TAD map for the analysis
                 ##When TRUE is because NO TAD map selected
-                ##For between TAD map generation the reference genome is taken into consideration for chr sizes
-                ##So doing this after coordinates liftover
+                ##For between-TAD generation, chromosome sizes come from the selected build.
                 
                 if(is.null(rv_multiSVsubm$data) == FALSE){
                   
@@ -1446,8 +1844,11 @@ server <- function(input, output, session){
                                            sep="\t",
                                            stringsAsFactors = FALSE)
                     
-                    colnames(userTADmap)<-c("chr","start","end") 
-                    
+                    if(ncol(userTADmap) < 3L){
+                      stop("The uploaded TAD map must contain at least three columns: chr, start and end.")
+                    }
+                    userTADmap<-userTADmap[, 1:3, drop=FALSE]
+                    colnames(userTADmap)<-c("chr","start","end")
                     ##Filter for chromosomes of interest
                     ## Consider all chr among all patients
                     patientBreakpoints<-unique(c(multiSV_uploadedFile_AllPatientsInfo$chr_Break1,
@@ -1455,10 +1856,17 @@ server <- function(input, output, session){
                     
                     ##Thus to speed computations, skiping info of non required chromosomes
                     
-                    userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,]
+                    userTADmap<-userTADmap[userTADmap$chr %in% patientBreakpoints,,drop=FALSE]
+                    if(nrow(userTADmap) == 0L){
+                      stop("The uploaded TAD map has no domains on chromosomes represented in this batch.")
+                    }
                     
                     ##Getting between TAD map
-                    userBetweenTADmap<-getBetweenTADmap(TADmap=userTADmap)
+                    userBetweenTADmap<-getBetweenTADmap(
+                      TADmap=userTADmap,
+                      chromosomeSizes=PredictionData$chromosomeSizes,
+                      refGenome=batchRefGenome
+                    )
                     
                     ##Capturing processed information  
                     user_tadMapInfo$TAD_map<-userTADmap
@@ -1481,10 +1889,11 @@ server <- function(input, output, session){
                 
                 ##If there is an error the following instruction will not be terminated
                 ##In multiple screening we do not generate graphics,so only master_scoring_function used, and not the wrapper for graphics one
-                patientResults<-master_scoring_function(patientInfo = monoPheno_patientInfo, runMode = runMode_Multiple, user_tadMapInfo=user_tadMapInfo, MultiDataList = MultiDataList)   
+                patientResults<-master_scoring_function(patientInfo = monoPheno_patientInfo, runMode = runMode_Multiple, user_tadMapInfo=user_tadMapInfo, PredictionData = PredictionData)
                 ##If there was no error patientResults$Status == "OK" or "OK, but NO genes associated with SV"
               },error = function(err){
                 patientResults$Status<-"ERROR"
+                patientResults$errorMessage<-conditionMessage(err)
                 return(patientResults)
                 
               })
@@ -1533,7 +1942,7 @@ server <- function(input, output, session){
         
         multiple_patientResults$html_recurrency<-multipleStats_htmlGeneration(cohort_results = cohort_results, 
                                                                               consideredPheno = cohortTractablePhenos,
-                                                                              ids_append="",##no append, for previous "previous pat"
+                                                                              ids_append=multipleTablesJob_UniCode,
                                                                               AllPatientsInfo = multiSV_uploadedFile_AllPatientsInfo,
                                                                               explPreviousPatSection = FALSE)
       })
@@ -1543,7 +1952,7 @@ server <- function(input, output, session){
       ##anyadir resultados de pacientes para los tests, para ver que el correo depende del input
       multiple_patientResults$patientSpecificResults<-all_patientResults
       
-      ##Storing the final resulting object with patients info with liftovered data if required
+      ##Store the final results with patient coordinates in the selected build.
       multiple_patientResults$patientsInfo<-multiSV_uploadedFile_AllPatientsInfo
       
       ##If the code reaches this point, no global error, due to file format or anything arised
@@ -1552,6 +1961,9 @@ server <- function(input, output, session){
       ##Adding the userTADinfo since it will be used in the MultiSVsubmission results page
       multiple_patientResults$user_tadMapInfo<-user_tadMapInfo
       
+      ##Unique suffix used by the Multiple SV downloadable tables for this submit
+      multiple_patientResults$tablesJob_UniCode<-multipleTablesJob_UniCode
+
       ##Lets assign to the variable associated with tryCatch (variable<-tryCatch) the content of interest: 
       ##In this case, the multiple_patientResults object
       ##We do that by just printing its content. However, for the error we need to return the object
@@ -1561,12 +1973,19 @@ server <- function(input, output, session){
       
     },error = function(err){
       ##A global error arised (not during the processing of a particular SV)
+      if(!is.null(sessionTables$suffix)){
+        deleteGeneratedTables(sessionTables$suffix)
+        sessionTables$suffix <- NULL
+      }
       multiple_patientResults$Status<-"ERROR"
+      multiple_patientResults$errorMessage<-conditionMessage(err)
       multiple_patientResults<-error_Report_multiSVsubm(multiple_patientResults = multiple_patientResults)
       
       ##We need to return the error report
       return(multiple_patientResults)
     })
+
+    multiple_patientResults$refGenome<-submittedRefGenome
     
     ##Stoping waiter AND Returning results
     remove_modal_spinner()
@@ -1579,14 +1998,16 @@ server <- function(input, output, session){
   ## Managing, creating Output for Multiple Submission
   #######################################################
   
-  output$master_multipleStats<-renderUI(
+  output$master_multipleStats<-renderUI({
+    req(!postre_web_mode)
+
     if(multiple_patientResults()$Status == "OK"){
-      HTML(multiple_patientResults()$html_recurrency) 
+      HTML(multiple_patientResults()$html_recurrency)
       
     }else if(multiple_patientResults()$Status == "ERROR"){
-      HTML(multiple_patientResults()$errorReport) 
+      HTML(multiple_patientResults()$errorReport)
     }
-  )
+  })
   
   
 }

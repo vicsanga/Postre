@@ -1,6 +1,10 @@
 #########################################################
 ## Script to load all functions used by the tool at once
 #########################################################
+## The next two scripts-functionality, added during upgrade for handling hg38 (Build registry and data loaders must be sourced before prediction functions.)
+source(file = "functions/genomeBuildRegistry.R", local = TRUE)
+source(file = "functions/dataLoaders.R", local = TRUE)
+
 source(file = "functions/MasterWrapperSinglePrediction.R",local=TRUE)##many other functions loaded here
 source(file = "functions/error_Report.R",local=TRUE)
 source(file = "functions/error_Report_MultipleSV_submission.R",local=TRUE)
@@ -8,7 +12,7 @@ source(file = "functions/noGenesFound_report.R",local=TRUE)
 source(file = "functions/mergingMultiPhenoPredictions.R",local=TRUE)
 
 source(file = "functions/deleteImages_Previous_Analyses.R",local=TRUE)
-source(file = "functions/processing_GenomicCoordinates.R",local=TRUE)
+source(file = "functions/deleteGeneratedTables.R",local=TRUE)
 source(file = "functions/getBetweenTAD.R",local=TRUE)
 
 ##Required for improving intronic-exonic handling (as of Sept 2025)
@@ -43,3 +47,5 @@ source(file = "functions/CalculatingNrEnhBeforeAndAfter.R",local=TRUE)
 ##Also loading some thresholds, for expression
 source("scripts_To_Load_Data/ExpressionThresholds_ForGofAndLof.R",local=TRUE)
 
+##Warm-up function used at app startup
+source(file = "functions/postre_warmup.R", local = TRUE)
