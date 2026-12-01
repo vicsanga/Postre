@@ -35,7 +35,7 @@ Watch POSTRE performance with a real patient in the following <a href="https://y
 <br><br>
 
 <h4 id="multiSVanalyses">Analysing Multiple SVs</h4>
-The Multiple SV Submission box allows the sequential analysis of multiple structural variants (results can be downloaded as txt tables). The SVs may come from just one or multiple patients. One reference genome is selected for the complete batch, and every coordinate and any uploaded user TAD map must use that build. The SVs information has to be uploaded in a specific format. The file format consists of 1 line and 7 columns per structural variant. Each structural variant must contain only two breakpoints. The information associated with each column is provided below:
+The Multiple SV Submission box allows the sequential analysis of multiple structural variants (results can be downloaded as txt tables). The SVs may come from just one or multiple patients. All SV coordinates must use the same reference genome. Currently, hg38 and hg19 are supported. The SVs information has to be uploaded in a specific format. The file format consists of 1 line and 7 columns per structural variant. Each structural variant must contain only two breakpoints. The information associated with each column is provided below:
       <br><br>
       <i>Note: For the case of structural variants happening strictly in one chromosome (deletions, inversions, duplications) the breakpoint 1 is the one associated with a smaller genomic coordinate, and the breakpoint 2 the one associated with a larger genomic coordinate. For translocations, it does not matter.</i>
       <br><br>
@@ -45,13 +45,13 @@ The Multiple SV Submission box allows the sequential analysis of multiple struct
       <li>Column 3: Chromosome for the breakpoint 2</li>
       <li>Column 4: Genomic coordinates in the selected reference genome for the breakpoint 2. When not base pair resolution, provide a comma separated range, e.g. 85092268,85092269.</li>
       <li>Column 5: Structural Variant Type. Current options: Inversion, Translocation, Deletion or Duplication.</li>
-      <li>Column 6: Comma separated list of phenotypes associated with the structural variant. Both builds support head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye, liver_biliary_system and pituitary. For instance: head_neck,neurodevelopmental,cardiovascular.  </li>
+      <li>Column 6: Comma separated list of phenotypes associated with the structural variant. Both reference genomes (hg19 or hg38) currently support: head_neck, limbs, neurodevelopmental, cardiovascular, vision_eye, liver_biliary_system and pituitary. For instance: head_neck,neurodevelopmental,cardiovascular.  </li>
       <li>Column 7: Structural variant unique identifier e.g. (Patient1_SV3)</li>
       </ul> 
       
-The data must be stored in a plain text file with column values separated by tabulations
+The data must be stored in a plain text file with column values separated by tabulations.
 <br><br>
-An hg19 example file can be found <a href="https://github.com/vicsanga/Postre/blob/main/testFiles/ExampleMultipleSubmission.tsv" target="_blank">here</a> (to download it: (1) right-click the "Raw" button at the top of the file, (2) select Save Link As…, (3) choose the location on your computer where you want to save the file, and (4) select Save). The existing files in the <a href="https://github.com/vicsanga/Postre/tree/main/testFiles" target="_blank">testFiles</a> folder also use hg19 coordinates. Select hg19 before submitting these files.
+An hg19 example file can be found <a href="https://github.com/vicsanga/Postre/blob/main/testFiles/ExampleMultipleSubmission.tsv" target="_blank">here</a>. To download it, click the “Download raw file” button. The existing files in the <a href="https://github.com/vicsanga/Postre/tree/main/testFiles" target="_blank">testFiles</a> folder also use hg19 coordinates. Thus, select hg19 as the reference genome before submitting any of these files.
 <br><br>
 Upon the analysis of multiple SVs two main tables are provided. The first one (Results per SV and phenotype) is a table with a pathogenic prediction for each of the SVs and associated phenotypes analyzed. The second one (Results per gene and phenotype) is an aggregation of the pathogenic predictions per gene, phenotype and pathogenic mechanism (coding, long-range). Perform a Multiple SV Submission with one of the test files and check "How to navigate through this page?" section for more details.
 <br><br>
@@ -132,7 +132,7 @@ source(file = "/home/victor/Downloads/Postre-main/Postre_app/POSTRE_multiSV.R")
 ```
 <li>POSTRE R function, named POSTRE_multiSV(), is already loaded in the R environment. To use it, it requires 3 mandatory arguments.
    <ul>
-   <li><b>SVs</b>: Data frame with 7 columns containing the SVs information. Its coordinates must use the build selected with <code>refGenome</code>. The existing files in the GitHub testFiles folder are hg19 examples. More information about how to define the SVs information is given in the <a href="#multiSVanalyses">Analysing Multiple SVs section</a>. </li>
+   <li><b>SVs</b>: Data frame with 7 columns containing the SVs information. The SV coordinates must match the reference genome specified by the <code>refGenome</code> parameter. The existing files in the GitHub testFiles folder are hg19 examples. More information about how to define the SVs information is given in the <a href="#multiSVanalyses">Analysing Multiple SVs section</a>. </li>
    <li><b>pathTo_Postre_app_Folder</b>: Provide the path to "Postre_app" folder (downloaded in Step 1): i.e.  pathTo_Postre_app_Folder="/home/victor/Downloads/Postre-main/Postre_app/"</li>
    <li><b>refGenome</b>: Reference genome for the complete batch. Specify <code>refGenome = "hg19"</code> or <code>refGenome = "hg38"</code> explicitly; the R function has no default. Existing scripts using the latest version of POSTRE that omit this argument will stop with an error until the correct genome is specified.</li>
    </ul>
