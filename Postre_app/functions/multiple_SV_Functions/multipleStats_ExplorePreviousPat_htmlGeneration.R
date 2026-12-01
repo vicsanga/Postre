@@ -49,7 +49,6 @@ multipleStats_htmlGeneration<-function(cohort_results, consideredPheno, ids_appe
   docSections<-c("HowToNavigateResults","resultsPerSV","resultsPerGene","patientsInformation","SubmittingPrediction")
   
   for(targetSection in docSections){
-    print(targetSection)
     
     # phenoResults<-cohort_results[[targetSection]]
     

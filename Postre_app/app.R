@@ -1790,12 +1790,9 @@ server <- function(input, output, session){
         userTadProcessed<-FALSE ##To track if own TAD has to be processed and doing it only once 
         start.time<-Sys.time()
         for(patient in rownames(multiSV_uploadedFile_AllPatientsInfo)){
-          print("                   ")
-          print(patient)
           
           nPatient<-nPatient+1
-          
-          cat("n Structural Variant: ",nPatient,"\n")
+          # cat("n Structural Variant: ",nPatient,"\n") # No need for prints in the GUI, the progress is shown in the progressBar. In this way, the URL is kept in the terminal, and can be easily found by the user again in case the browser is closed
           
           # Increment the progress bar, and update the detail text.
           ##This line is specific for the shiny html progressbar, for local running makes no sense
@@ -1809,8 +1806,6 @@ server <- function(input, output, session){
           all_patientPheno<-unlist(strsplit(x = patientInfo$Phenotype, split = ",", fixed = TRUE))
           
           for(pheno in all_patientPheno){
-            print("                   ")
-            print(pheno)
             
             ##If pheno among the ones considered in the app, run prediction
             if(pheno %in% get_supported_phenotypes(batchRefGenome)){
@@ -1918,8 +1913,6 @@ server <- function(input, output, session){
         }
         end.time<-Sys.time()
         time.taken <- end.time - start.time
-        print(time.taken)
-        
         
         ###################################################
         ## Parsing Patient Results Once Prediction is done
